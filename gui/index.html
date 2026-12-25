@@ -53,6 +53,27 @@
       </div>
       <details id="errors" class="warning" hidden></details>
 
+      <!-- The ground vehicles some MTL models have built in. The only part of the GUI that changes the MTL, and only
+           when one of the two buttons is clicked (the same as create_vmr.py --remove-ground-handling / --restore-ground-handling). -->
+      <details id="groundHandling" class="program" hidden>
+        <summary>Ground handling in the MTL models</summary>
+        <p class="hint">
+          Some MTL models bring their own ground vehicles: when the aircraft is parked with its engines off, stairs, trucks,
+          a tug, baggage carts or chocks appear around it. If you use a ground handling add-on such as Apron Life, which brings
+          its own vehicles to parked aircraft, the two can collide: two sets of stairs and trucks at the same aircraft, or
+          vehicles driving through each other. You can remove them from the models and put them back later.
+          The original files are backed up first. This doesn't change your VMR, and you see it the next time you start the simulator.
+        </p>
+        <p id="groundHandlingInfo" class="hint"></p>
+        <div class="row">
+          <button id="groundRemove" class="small secondary">Remove the ground handling</button>
+          <button id="groundRestore" class="small secondary">Put it back</button>
+        </div>
+        <label class="check"><input type="checkbox" id="groundAlways"> <span>Always remove the ground handling</span></label>
+        <p class="hint indent">Every time you save a VMR, the ground handling is also removed from the models that have it, for example after an update with the MTL Installer.</p>
+        <p id="groundHandlingResult" class="hint"></p>
+      </details>
+
       <details class="program">
         <summary>Program</summary>
         <label class="check"><input type="checkbox" id="checkUpdates"> <span>Check for a new version at start (asks GitHub)</span></label>

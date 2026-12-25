@@ -11,7 +11,7 @@ from support import ServerTestCase, TempDirTestCase, vmr_gui
 from test_window import FakeWindow, fake_webview
 
 DEFAULTS = {"fileName": "custom.vmr", "lastFolder": "", "selectedPresets": [], "mtlRules": {"enabled": False, "mode": "standard"},
-            "communityFolder": "", "checkForUpdates": True}
+            "communityFolder": "", "checkForUpdates": True, "alwaysRemoveGroundHandling": False}
 
 
 class SettingsFileTest(TempDirTestCase):
@@ -37,14 +37,16 @@ class SettingsFileTest(TempDirTestCase):
     def test_round_trip(self):
         settings = self.load()
         settings.update({"fileName": "my rules.vmr", "lastFolder": str(self.tmp), "selectedPresets": ["smartwings_group", "extra_rules"],
-                         "mtlRules": {"enabled": True, "mode": "all"}, "communityFolder": str(self.tmp), "checkForUpdates": False})
+                         "mtlRules": {"enabled": True, "mode": "all"}, "communityFolder": str(self.tmp), "checkForUpdates": False,
+                         "alwaysRemoveGroundHandling": True})
         data = json.loads(self.path.read_text(encoding="utf-8"))
         self.assertEqual(data["settingsVersion"], vmr_gui.SETTINGS_VERSION)
         self.assertEqual(data["createdBy"], vmr_gui.APP_VERSION)
         self.assertEqual(data["savedBy"], vmr_gui.APP_VERSION)
         again = self.load()
         self.assertEqual(again.values, {"fileName": "my rules.vmr", "lastFolder": str(self.tmp), "selectedPresets": ["smartwings_group", "extra_rules"],
-                                        "mtlRules": {"enabled": True, "mode": "all"}, "communityFolder": str(self.tmp), "checkForUpdates": False})
+                                        "mtlRules": {"enabled": True, "mode": "all"}, "communityFolder": str(self.tmp), "checkForUpdates": False,
+                                        "alwaysRemoveGroundHandling": True})
         self.assertIsNone(again.notice)
         self.assertFalse(self.path.with_name(self.path.name + ".part").exists())
 
@@ -88,7 +90,8 @@ class SettingsFileTest(TempDirTestCase):
 
     def test_invalid_values_fall_back_one_by_one(self):
         self.write({"settingsVersion": 1, "fileName": 42, "lastFolder": ["x"], "selectedPresets": "smartwings_group",
-                    "mtlRules": {"enabled": "yes", "mode": "standard"}, "communityFolder": 3, "checkForUpdates": "no"})
+                    "mtlRules": {"enabled": "yes", "mode": "standard"}, "communityFolder": 3, "checkForUpdates": "no",
+                    "alwaysRemoveGroundHandling": 1})
         self.assertEqual(self.load().values, DEFAULTS)
         self.write({"settingsVersion": 1, "fileName": "  ..\\..\\evil\\a.vmr ", "selectedPresets": ["a", "b", "a"],
                     "mtlRules": {"enabled": True, "mode": "everything"}})
@@ -221,6 +224,10 @@ class SettingsServerTest(ServerTestCase):
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(body)["settings"]["communityFolder"], "")
         self.assertFalse(json.loads(body)["settings"]["checkForUpdates"])
+        # "Always remove the ground handling" is a setting of the page
+        status, _, body = self.post_json("/api/settings", {"settings": {"alwaysRemoveGroundHandling": True}})
+        self.assertTrue(json.loads(body)["settings"]["alwaysRemoveGroundHandling"])
+        self.post_json("/api/settings", {"settings": {"alwaysRemoveGroundHandling": False}})
         self.assertEqual(self.post_json("/api/settings", {"settings": "x"})[0], 200)  # not a dict: nothing changes
 
     def test_3_saving_a_vmr_remembers_the_folder(self):

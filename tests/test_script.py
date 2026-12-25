@@ -210,6 +210,8 @@ class CommandLineTest(TempDirTestCase):
     def test_defaults(self):
         script, printed = self.parse()
         self.assertEqual((script.lib, script.output_file, script.verbose, script.pause_at_end), ("ivao", "ivaomtl.vmr", False, True))
+        self.assertFalse(script.remove_ground_handling)
+        self.assertFalse(script.restore_ground_handling)
         self.assertIn("Log file:", (self.tmp / "create_vmr.log").read_text(encoding="utf-8"))
         self.assertIn("Output to:", printed)
 
@@ -221,6 +223,14 @@ class CommandLineTest(TempDirTestCase):
     def test_long_options_and_aig(self):
         script, _ = self.parse("--library=aig", "--no-pause", "--verbose", "--directory", "m", "--output-directory", "p")
         self.assertEqual((script.lib, script.output_file, script.models_directory), ("aig", "aig.vmr", "m"))
+
+    def test_remove_ground_handling(self):
+        script, _ = self.parse("--remove-ground-handling", "-n")
+        self.assertTrue(script.remove_ground_handling)
+        self.assertFalse(script.restore_ground_handling)
+        script, _ = self.parse("--restore-ground-handling")
+        self.assertTrue(script.restore_ground_handling)
+        self.assertFalse(script.remove_ground_handling)
 
     def test_bad_library_exits(self):
         with self.assertRaises(SystemExit):

@@ -259,6 +259,67 @@ class JavaScriptTest(unittest.TestCase):
             {"title": "Almost ready", "text": "9400 liveries found. Preparing the page…", "percent": 100},
         ])
 
+    def test_ground_handling_texts(self):
+        # the lines of the "Ground handling in the MTL models" box for the answers of /api/ground-handling
+        b738, b753 = "SimObjects/Airplanes/IVAO_B738/model/model.gltf", "SimObjects/Airplanes/IVAO_B753_AIG/model.pw-normal/model.gltf"
+        b753w = "SimObjects/Airplanes/IVAO_B753_AIG/model.pw-winglet/model.gltf"
+        statuses = [
+            {"available": False},
+            {"available": True, "present": [b738, b753, b753w], "removed": [], "damaged": [], "backupExists": False, "backup": "D:\\MTL\\ground_handling_backup"},
+            {"available": True, "present": [b738], "removed": [b753], "damaged": ["x.gltf"], "backupExists": True, "backup": "D:\\MTL\\ground_handling_backup"},
+            {"available": True, "present": [], "removed": [], "damaged": [], "backupExists": False, "backup": "D:\\MTL\\ground_handling_backup"},
+        ]
+        self.assertEqual(run_js(["groundHandlingModels", "groundHandlingText"], "data.map(groundHandlingText)", statuses), [
+            "",
+            "With ground handling: B738, B753_AIG.",
+            "With ground handling: B738.\nGround handling removed: B753_AIG.\nAn update with the MTL Installer brings the ground handling back; "
+            "remove it again to take it out of the updated models too.\nThese model files can't be read: x.gltf.\nBackup: D:\\MTL\\ground_handling_backup",
+            "No model of this MTL has ground handling built in.",
+        ])
+        empty = {"removed": [], "already": 0, "restored": [], "dropped": [], "failed": []}
+        reports = [
+            ["remove", dict(empty, removed=[[b738, ["groundservice"]]])],
+            ["remove", dict(empty, already=15)],
+            ["remove", empty],
+            ["remove", dict(empty, failed=[[b738, "Access is denied"]])],
+            ["restore", dict(empty, restored=[b738, b753], dropped=[b753w])],
+            ["restore", empty],
+        ]
+        self.assertEqual(run_js(["groundHandlingReportText"], "data.map(([a, r]) => groundHandlingReportText(a, r))", reports), [
+            "Removed from 1 model files. You see it the next time you start the simulator.",
+            "The ground handling is already removed from all 15 model files that have it.",
+            "No model of this MTL has ground handling built in, so nothing was changed.",
+            "Could not change " + b738 + ": Access is denied",
+            "Put back into 2 model files. You see it the next time you start the simulator.\nThe MTL Installer has replaced 1 model files "
+            "since, so they have their ground handling again; their old backups were deleted.",
+            "There is no ground handling to put back.",
+        ])
+
+    def test_ground_handling_buttons(self):
+        # the box is in step 1, hidden until the server says there is an MTL, and only the buttons change anything
+        step1 = re.split(r'<section class="step"', INDEX)[1]
+        for element in ("groundHandling", "groundHandlingInfo", "groundRemove", "groundRestore", "groundHandlingResult"):
+            self.assertIn('id="%s"' % element, step1, element)
+        self.assertIn('<details id="groundHandling" class="program" hidden>', step1)
+        # "Always remove the ground handling": a setting, and every way of saving a VMR removes it afterwards
+        box = re.search(r'<details id="groundHandling".*?</details>', step1, re.S).group(0)
+        self.assertIn('<input type="checkbox" id="groundAlways">', box)
+        self.assertIn("Apron Life", box)  # why: the built-in vehicles collide with ground handling add-ons
+        self.assertIn("alwaysRemoveGroundHandling: state.alwaysRemoveGroundHandling", js_function("currentSettings"))
+        self.assertIn('$("groundAlways").checked = state.alwaysRemoveGroundHandling;', js_function("applySettings"))
+        self.assertIn("alwaysRemoveGroundHandling", vmr_gui.PAGE_SETTINGS)
+        save = re.search(r"^  async function save\(.*?^  }$", APP_JS, re.S | re.M).group(0)
+        download = re.search(r"^  async function download\(.*?^  }$", APP_JS, re.S | re.M).group(0)
+        self.assertEqual(save.count("await removeGroundHandlingAfterSave();"), 1)
+        self.assertEqual(download.count("await removeGroundHandlingAfterSave();"), 2)  # Save as in the window, and the browser download
+        after = re.search(r"^  async function removeGroundHandlingAfterSave\(.*?^  }$", APP_JS, re.S | re.M).group(0)
+        self.assertIn("if (!state.alwaysRemoveGroundHandling || state.liveries.size === 0) return;", after)
+        self.assertIn('groundHandling("remove")', after)
+        self.assertNotIn("removeGroundHandlingAfterSave", js_function("updateOutput"))  # not for the preview
+        self.assertIn('$("groundRemove").addEventListener("click", () => groundHandling("remove"));', APP_JS)
+        self.assertIn('$("groundRestore").addEventListener("click", () => groundHandling("restore"));', APP_JS)
+        self.assertEqual(re.findall(r'api\("/api/ground-handling", \{ action: (\w+) \}\)', APP_JS), ["action"])
+
     def test_python_parse_and_js_build_round_trip(self):
         rules = vmr_gui.parse_vmr(vmr_gui.build_vmr(self.RULES[:2]))
         js = run_js(["buildVmr"], "buildVmr(data, '')", rules)

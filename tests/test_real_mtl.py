@@ -85,6 +85,31 @@ class RealMtlTest(unittest.TestCase):
     def test_every_livery_has_a_catalog_number(self):
         self.assertEqual([l["id"] for l in self.library.liveries.values() if not l["catalogId"]], [])
 
+    def test_ground_handling_is_found_and_put_back(self):
+        # --remove-ground-handling on a copy of the model files and layout.json: it finds the models with built-in
+        # ground handling, changes nothing else, and a run without the option gives back the very same files.
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "IVAO_MTL"
+            source = Path(MTL)
+            for path in list((source / "SimObjects" / "Airplanes").glob("*/model*/*.gltf")) + [source / "layout.json"]:
+                if path.is_file():
+                    target = copy / path.relative_to(source)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(path, target)
+            before = {p: p.read_bytes() for p in copy.rglob("*") if p.is_file()}
+            script, _ = run_script(copy / "SimObjects" / "Airplanes", Path(tmp) / "out", remove_ground_handling=True)
+            self.assertEqual(script.ground_handling_result["failed"], [])
+            changed = {name for name, _ in script.ground_handling_result["removed"]}
+            for model in ("IVAO_A20N_CFML", "IVAO_A359", "IVAO_B738"):
+                self.assertIn("SimObjects/Airplanes/%s/model/model.gltf" % model, changed)
+            for path, data in before.items():
+                name = path.relative_to(copy).as_posix()
+                if name not in changed and name != "layout.json":
+                    self.assertEqual(path.read_bytes(), data, name)
+            script, _ = run_script(copy / "SimObjects" / "Airplanes", Path(tmp) / "out", restore_ground_handling=True)
+            self.assertEqual(sorted(script.ground_handling_result["restored"]), sorted(changed))
+            self.assertEqual({p: p.read_bytes() for p in copy.rglob("*") if p.is_file()}, before)
+
     def test_mtl_dat_and_installed_liveries_match(self):
         dat = Path(MTL) / "mtl.dat"
         if not dat.is_file():

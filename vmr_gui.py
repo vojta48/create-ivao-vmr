@@ -51,6 +51,7 @@ from pathlib import Path
 # The rules that turn the liveries into a VMR (airline code, aircraft type, standard or special livery,
 # grouping) are shared with create_vmr.py, so the GUI and the script produce the same VMRs.
 from create_vmr import INVISIBLE_TEXTURE, add_type_fallbacks, group_rules, is_standard_livery, mtl_airline_code, mtl_type_code, xml_attr
+from create_vmr import GROUND_HANDLING_BACKUP, ground_handling_status, remove_ground_handling_from, restore_ground_handling_to
 
 # When packed into an .exe with PyInstaller (see build_exe.spec), the gui and presets folders are bundled
 # inside the executable and unpacked to a temporary folder (sys._MEIPASS).
@@ -923,7 +924,8 @@ def start_program(exe, arguments):
 # next to the program, see copy_old_files), for example:
 #   {"settingsVersion": 1, "createdBy": "1.2.0", "savedBy": "1.3.0", "fileName": "my rules.vmr",
 #    "lastFolder": "C:\\Users\\me\\Documents\\vPilot Files", "selectedPresets": ["smartwings_group"],
-#    "mtlRules": {"enabled": true, "mode": "standard"}, "communityFolder": "", "checkForUpdates": true}
+#    "mtlRules": {"enabled": true, "mode": "standard"}, "communityFolder": "", "checkForUpdates": true,
+#    "alwaysRemoveGroundHandling": false}
 # createdBy and savedBy are the program versions that created the file and wrote it last; they are only
 # information. Whether a file can be used is decided by settingsVersion, the version of the file format, so
 # that a new program version keeps the settings of the previous one:
@@ -982,11 +984,14 @@ SETTINGS = {
     # check at start
     "communityFolder": ("", _folder_setting),
     "checkForUpdates": (True, _bool_setting),
+    # added with the ground handling buttons: "Always remove the ground handling", so that every saved VMR also
+    # takes the ground handling out of the models again (after an update of the MTL, for example)
+    "alwaysRemoveGroundHandling": (False, _bool_setting),
 }
 # The settings the page may change through /api/settings. The Community folder is not one of them: the server only
 # reads folders the user picked in the folder dialog of the window or that were found in the simulators
 # (see /api/community), never a path a request sends.
-PAGE_SETTINGS = ("fileName", "selectedPresets", "mtlRules", "checkForUpdates")
+PAGE_SETTINGS = ("fileName", "selectedPresets", "mtlRules", "checkForUpdates", "alwaysRemoveGroundHandling")
 
 
 def default_settings():
@@ -1190,6 +1195,7 @@ class App:
         self.output_dir = Path(output_dir) if output_dir is not None else self._remembered_output_dir()
         self.previews = Previews(PREVIEWS_DIR)
         self.scan_lock = threading.Lock()
+        self.ground_lock = threading.Lock()  # one removal or restore of the ground handling at a time
 
     def _remembered_output_dir(self):
         last = self.settings.values["lastFolder"]
@@ -1242,6 +1248,25 @@ class App:
             if not self.library.scanned:
                 self.library.scan()
         return self.library
+
+    def ground_handling(self, action=None):
+        """The ground handling built into the models of the MTL in use (see "Ground handling" in create_vmr.py):
+        how the models stand, after "remove" or "restore" when action says so. These two buttons are the one
+        exception to "the GUI never changes the MTL" (AGENTS.md, invariant 5). They call the same functions as
+        create_vmr.py --remove-ground-handling / --restore-ground-handling, always on the MTL the GUI reads,
+        never on a folder a request names."""
+        library = self.library
+        if not library.found():
+            return {"available": False}
+        with self.ground_lock:
+            report = None
+            if action == "remove":
+                report = remove_ground_handling_from(library.airplanes)
+            elif action == "restore":
+                report = restore_ground_handling_to(library.airplanes)
+            status = ground_handling_status(library.airplanes)
+        backup = library.models_root / GROUND_HANDLING_BACKUP
+        return dict(status, available=True, backup=str(backup), backupExists=backup.is_dir(), report=report)
 
     def checked_my_rules(self):
         """My rules without the liveries that are no longer installed in any MTL on this computer (see
@@ -1350,6 +1375,9 @@ class Handler(BaseHTTPRequestHandler):
                 "errors": app.library.errors,
                 "mtlRules": {"all": app.library.mtl_rules(False), "standard": app.library.mtl_rules(True)},
             })
+        elif path == "/api/ground-handling":
+            # which models of the MTL in use still have their ground handling (reads the model files, changes nothing)
+            self.send_json(app.ground_handling())
         elif path == "/api/update":
             # asks GitHub once per run, and only when the user has not switched the check off
             if not app.updater.checked and app.settings.values["checkForUpdates"] and not SELF_TEST:
@@ -1428,6 +1456,17 @@ class Handler(BaseHTTPRequestHandler):
             app.fixed_output_dir = False
             app.output_dir = app._remembered_output_dir()
             self.send_json({"outputDir": str(app.output_dir)})
+        elif path == "/api/ground-handling":
+            # the two buttons: take the ground handling out of the models of the MTL in use, or put it back
+            action = data.get("action")
+            if action not in ("remove", "restore"):
+                self.send_json({"error": "Unknown action"}, 400)
+                return
+            result = app.ground_handling(action)
+            if not result["available"]:
+                self.send_json({"error": "No IVAO MTL found"}, 400)
+                return
+            self.send_json(result)
         elif path == "/api/update":
             action = data.get("action")
             if action == "check":

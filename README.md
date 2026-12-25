@@ -119,6 +119,25 @@ At the end the script prints how many liveries it read, how many special liverie
 | `-l`, `--library <ivao\|aig>` | `aig` builds `aig.vmr` from the [Alpha India Group](https://www.alpha-india.net/) AI traffic library instead (run it from the `aig-aitraffic-oci-beta` folder). The standard-only VMR exists for the IVAO MTL only. |
 | `-v`, `--verbose` | Print every file, rule and special livery, and every livery left out of the VMR. |
 | `-n`, `--no-pause` | Don't wait for Enter at the end (the pause keeps the window open when the script is double-clicked). |
+| `--remove-ground-handling` | Remove the ground vehicles some MTL models bring along when they are parked (see below). |
+| `--restore-ground-handling` | Put them back. Without either option the models are not touched. |
+
+### Removing the ground handling
+Some MTL models have their own ground handling built in: when the aircraft stands still with its engines off, stairs, a fuel truck, a catering truck, a tug, belt loaders, baggage carts, chocks or cones appear around it. These are the A20N, A332 and A333 (GE), A333 (PW), A346, A359, B738 (all three), B753 and the Rafale's ladder. If you use a ground handling add-on such as Apron Life, which brings its own vehicles to parked aircraft, the two can collide. You can take them out of these models, and put them back later:
+
+- in the GUI: *Ground handling in the MTL models* in step 1, with the buttons *Remove the ground handling* and *Put it back*. They only change the models; you don't have to save a VMR. With *Always remove the ground handling* ticked, every VMR you save (to the output folder, with *Save as* or as a download) also removes it from the models that have it again, for example after an update with the MTL Installer;
+- on the command line:
+  ```
+  python create_vmr.py --remove-ground-handling
+  python create_vmr.py --restore-ground-handling
+  ```
+
+What it does:
+- Only the ground vehicles are removed. The aircraft and the points where the simulator's own fuel truck and ground power connect stay as they are. The sizes of the changed files are also updated in `layout.json`, which the simulator reads.
+- Before a file is changed, it is copied into `ground_handling_backup` in the `IVAO_MTL` folder.
+- You see the change the next time you start the simulator. Close the simulator first.
+- **Putting it back** restores every file that is still the one that was changed, and deletes the backup. If the IVAO MTL Installer has updated a model in the meantime, the new model already has its ground handling again, so it is kept and only the old backup is deleted.
+- After an update with the MTL Installer, remove the ground handling again to take it out of the updated models too. The GUI shows which models still have it.
 
 ## How the MTL rules are generated
 The GUI and the script use the same rules:

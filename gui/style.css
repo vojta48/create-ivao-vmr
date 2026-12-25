@@ -104,6 +104,8 @@ main { padding: 16px 20px 0; flex: 1; }
 .row .spacer { flex: 1; }
 details.program { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 8px; }
 details.program summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+/* the status and the result of the ground handling buttons have one line per fact */
+#groundHandlingInfo, #groundHandlingResult, #saveResult { white-space: pre-line; word-break: break-word; }
 .column {
   background: var(--panel);
   border: 1px solid var(--border);

@@ -121,6 +121,65 @@ def make_mtl(root, version_bug=True):
     return root
 
 
+# Model files with the ground handling some MTL models have built in (see "Ground handling" in create_vmr.py), in
+# the compact form of the MTL's model.gltf. Each value is (top-level node names, BOM). Every node also gets a child,
+# so that the tests see the nodes under the top-level ones stay in the file. The real cases:
+GROUND_HANDLING_MODELS = {
+    # one "groundservice" node with all the vehicles; in the B738 the PILOT_0 / PILOT_1 nodes are under it (the drivers)
+    "SimObjects/Airplanes/IVAO_B738/model/model.gltf": (["Aircraft", "groundservice"], False),
+    # two of them in the A359
+    "SimObjects/Airplanes/IVAO_A359/model/model.gltf": (["groundservice", "node_0", "groundservice_front"], False),
+    # "groundservice.002" in a model folder of another name, here with a BOM
+    "SimObjects/Airplanes/IVAO_B753_AIG/model.pw-normal/model.gltf": (["nav_red", "groundservice.002"], True),
+    # only chocks and cones (A332 and A333 with GE engines), a ladder in the Rafale
+    "SimObjects/Airplanes/IVAO_A332_GE/model/model.gltf": (["fuse", "chocksandcones"], False),
+    "SimObjects/Airplanes/IVAO_RFAL/model/model.gltf": (["Canopy", "ladder"], False),
+}
+# Models without built-in ground handling: never changed. The C25C has the simulator's fuel and power cables
+# (GROUND_FuelPipe), which belong to the aircraft, and a node called "groundservice" under "Body" that is not at
+# the top of the scene (see gltf_bytes).
+OTHER_MODELS = {
+    "SimObjects/Airplanes/IVAO_A320/model/model.gltf": (["Aircraft", "logo_left"], False),
+    "SimObjects/Airplanes/IVAO_C25C/model/CJ4_LOD00.gltf": (["GROUND_FuelPipe", "Body"], False),
+}
+GROUND_HANDLING_ROOTS = {"groundservice", "groundservice_front", "groundservice.002", "chocksandcones", "ladder"}
+
+
+def gltf_bytes(roots, bom=False):
+    """A small model.gltf with the top-level nodes roots, each with one child. The child of "groundservice" is
+    PILOT_0 (the driver of the fuel truck in the B738), the child of "Body" is a node called "groundservice"
+    that is not at the top, so it is not the ground handling. The numbers are written the way the MTL's files
+    have them (17 digits), which the json module would write differently."""
+    child_names = {"groundservice": "PILOT_0", "Body": "groundservice"}
+    nodes = []
+    scene = []
+    for name in roots:
+        scene.append(len(nodes))
+        nodes.append('{"children":[%d],"name":"%s"}' % (len(nodes) + 1, name))
+        nodes.append('{"mesh":0,"name":"%s","translation":[0.16666666666666667,-0.29521000385284426,1.0]}' % child_names.get(name, name + "_child"))
+    text = ('{"accessors":[{"bufferView":0,"componentType":5126,"count":2,"min":[0.0],"max":[0.16666666666666667],"type":"SCALAR"}],'
+            '"asset":{"generator":"Khronos glTF Blender I/O","version":"2.0"},"extensionsUsed":["ASOBO_asset_optimized"],'
+            '"nodes":[' + ",".join(nodes) + '],"scene":0,"scenes":[{"name":"Scene","nodes":[' + ",".join(str(i) for i in scene) + ']}],'
+            '"meshes":[{"name":"m","primitives":[]}]}')
+    return (b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8")
+
+
+def make_ground_handling_mtl(root, layout=True):
+    """The fake MTL (make_mtl) with the model files above and a layout.json that lists them, like the MTL's."""
+    root = make_mtl(root, version_bug=False)
+    content = []
+    for name, (roots, bom) in sorted({**GROUND_HANDLING_MODELS, **OTHER_MODELS}.items()):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gltf_bytes(roots, bom))
+        content.append({"path": name, "size": path.stat().st_size, "date": 133891175360000000 + len(content)})
+    content.append({"path": "mtl.dat", "size": (root / "mtl.dat").stat().st_size, "date": 133037479380000000})
+    if layout:
+        import json
+        (root / "layout.json").write_text(json.dumps({"content": content}, indent=2), encoding="utf-8", newline="\n")
+    return root
+
+
 def run_script(models_directory, output_directory, **settings):
     """Runs the generation part of create_vmr.py (main()) with fresh globals. Returns (module, printed text)."""
     script = importlib.reload(create_vmr)
@@ -155,13 +214,15 @@ class TempDirTestCase(unittest.TestCase):
 
 
 class ServerTestCase(unittest.TestCase):
-    """Runs the GUI server on a free port for the whole class, with the fake MTL as models folder."""
+    """Runs the GUI server on a free port for the whole class, with the fake MTL as models folder
+    (make_fake_mtl: the function that writes it, make_mtl unless a test class needs another one)."""
+    make_fake_mtl = staticmethod(lambda root: make_mtl(root))
 
     @classmethod
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
         cls.tmp = Path(cls._tmp.name)
-        cls.mtl = make_mtl(cls.tmp / "IVAO_MTL")
+        cls.mtl = cls.make_fake_mtl(cls.tmp / "IVAO_MTL")
         cls.out = cls.tmp / "out"
         cls.app = vmr_gui.App(cls.mtl, cls.out)
         vmr_gui.Handler.app = cls.app
