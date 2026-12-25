@@ -44,6 +44,8 @@ Files the programs write at run time:
   - the exe's own folder, during an update only: `IVAO_VMR_Generator.exe.new` / `.part` (removed on failure) and `.old`
     (the previous exe, deleted at the next start);
 - in the folder `create_vmr.py` is run from: `create_vmr.log`, plus the VMRs;
+- with `create_vmr.py --remove-ground-handling` or the GUI's *Remove the ground handling*: `ground_handling_backup/` in the
+  `IVAO_MTL` folder (the original `model.gltf` files, `layout.json` and `backup.json`); restoring removes it again;
 - CI only: `/licenses/` (the generated license files; `tools/licenses/` is source and is committed).
 
 `.gitignore` still lists the 1.1 file names (`vmr_gui_settings.json`, `vmr_gui_my_rules.vmr`, `previews/`, logs), so
@@ -91,7 +93,20 @@ The Documents folder is often moved into OneDrive or has a translated name (`Dok
 - `texture.<X>/ivao.ini`: `mtl_version = 11636` is the catalog number of the livery, used for the preview picture.
 - `texture.<X>/ivao.liv`: a copy of that livery's `[fltsim]` block.
 - `mtl.dat`: one line per livery, `id,catalog name,0.0,0.0,catalogNumber`. The name can contain commas, so take the last field.
-- `Doc8643.txt` (ICAO type table), `related.txt` (similar types), `layout.json`, `manifest.json`: MSFS/MTL files that this project doesn't use.
+- `Doc8643.txt` (ICAO type table), `related.txt` (similar types), `manifest.json`: MSFS/MTL files that this project doesn't use.
+- `layout.json`: the size and date (Windows file time) of every file of the package. Only removing or restoring the ground
+  handling changes it, for the `model.gltf` files it changes.
+- **Built-in ground handling.** `SimObjects/Airplanes/IVAO_<model>/model*/model.gltf` of a few models has the ground vehicles
+  of a parked aircraft under one top-level node, which `model.xml` shows when the engines are off and the aircraft stands still:
+  `groundservice` (A20N, A333_PW, A359 also `groundservice_front`, B738*), `groundservice.002` (A346, B753_AIG, whose `model.xml`
+  names it `groundservice`), `chocksandcones` (A332_GE, A333_GE), `ladder` (RFAL). In the B738 and A333_PW the `PILOT_0`/`PILOT_1`
+  nodes are under it (the truck drivers). `create_vmr.py --remove-ground-handling` takes these nodes out of `scenes` only, never
+  out of `nodes` or `model.bin`, and never touches `[INTERACTIVE POINTS]` in `flight_model.cfg` (the simulator's own fuel truck
+  and GPU connect there). It rewrites only the `scenes` member, because `json.dumps` would change how the other numbers are
+  written. `--restore-ground-handling` puts the backups back, but only files whose SHA-256 is still the one it wrote (otherwise
+  the MTL Installer replaced them, and the backup is dropped). A run with neither option doesn't touch the models. The functions
+  take the `SimObjects/Airplanes` folder and return their own report (`ground_handling_report`), because the GUI calls them
+  too (its two buttons are the one exception to invariant 5); `ground_handling_status` only reads.
 - Known MTL defects the code tolerates:
   - a `VERSION]` header missing its `[`: `create_vmr.py` repairs it **in the file**, while the GUI repairs it **in memory only**;
   - duplicated sections (hence `strict=False`);
@@ -131,6 +146,15 @@ The Documents folder is often moved into OneDrive or has a translated name (`Dok
    to the output folder, which by default is the `IVAO_MTL` folder root, where `create_vmr.py` writes its VMRs too. A new
    `.vmr` there is the only file it ever adds to the MTL. Its own files go only to its AppData folders (see above). The one
    exception is an update, which writes the new exe next to the running one.
+   - **The only other exception: the two ground handling buttons.** It is an exception, not a precedent: don't add other
+     features that change the MTL. *Remove the ground handling* / *Put it back* (`POST /api/ground-handling`,
+     `App.ground_handling`) call the same functions as `create_vmr.py --remove-ground-handling` /
+     `--restore-ground-handling` (`remove_ground_handling_from`, `restore_ground_handling_to`), on the MTL the GUI reads
+     and never on a folder a request names. They change only the `model.gltf` files with built-in ground handling, their
+     `layout.json` entries and `ground_handling_backup/`, and only when the user clicks one of them, or, with *Always
+     remove the ground handling* ticked (setting `alwaysRemoveGroundHandling`, off by default), after a VMR was saved
+     (`removeGroundHandlingAfterSave` in `app.js`: Save to output folder, Save as and the browser download, never the
+     preview). Never at the start, in the scan or in `GET /api/ground-handling` (it only reads).
 6. **The local server answers only this computer.** It checks the Host header, POSTs must be `application/json`,
    and there is no endpoint that reads arbitrary paths. Keep it that way when you add endpoints. In particular:
    - The Community folder can only be changed to one `find_mtl_folders` found (`/api/community`), or one the user
@@ -148,7 +172,8 @@ The Documents folder is often moved into OneDrive or has a translated name (`Dok
    when a license text is missing; put a copy into `tools/licenses/` if the wheel does not ship one.
 10. **Settings stay compatible between versions.** `settings.json` (in `%APPDATA%\IVAO VMR Generator`; 1.1 used
     `vmr_gui_settings.json` next to the program) keeps the VMR name, the last save folder, the ticked presets, the MTL
-    choice, the Community folder the user chose (`communityFolder`) and the update check. The rules for changing it (see the
+    choice, the Community folder the user chose (`communityFolder`), the update check and *Always remove the ground
+    handling* (`alwaysRemoveGroundHandling`). The rules for changing it (see the
     "Settings" section in `vmr_gui.py`):
     - **Adding a setting:** add it to `SETTINGS` with a default and a check function. **Don't** raise
       `SETTINGS_VERSION`: old files simply get the default.
@@ -235,6 +260,7 @@ Run it:
 | `support.py` | Shared helpers, not tests: the fake MTL (`LIVERIES`, `make_mtl`, `write_model`), `run_script` (runs `create_vmr.main()` with fresh globals), `read_rules`, `ServerTestCase` (a real server on a free port). It sets `IVAO_VMR_GUI_DATA_DIR` to a temp folder **before** importing `vmr_gui`, so import `vmr_gui` only through `support`. |
 | `test_rules.py` | The pure rule functions in `create_vmr.py`: `livery_name_parts`, `is_standard_livery` (every neutral qualifier), `mtl_airline_code`, `mtl_type_code`, `xml_attr`, `build_rule`, `group_rules`. |
 | `test_script.py` | `create_vmr.py` as a program: `VERSION]` repair (bytes, BOM, CRLF, read-only files), reading aircraft.cfg (encodings, duplicates, broken files, skipped liveries, unquoted titles), output files and counts, every command line option, the AIG mode. |
+| `test_ground_handling.py` | `--remove-ground-handling` / `--restore-ground-handling`: which nodes are taken out (fake models in `GROUND_HANDLING_MODELS` / `OTHER_MODELS` of `support.py`), every byte outside `scenes` kept, `layout.json`, the backup, a second run, a run without either option, putting it back, a model replaced or removed by the MTL Installer, damaged backups and lists, read-only and broken files, `ground_handling_status`, and the GUI's `/api/ground-handling` (only the MTL in use, invariants 5 and 6). |
 | `test_parity.py` | Invariant 1: the script and the GUI produce identical rules and standard rules from the same MTL, leave out the same liveries, and handle its odd cases the same way. |
 | `test_library.py` | `vmr_gui.Library`: livery fields, catalog numbers (`ivao.ini`, `mtl.dat`), reported problems, never changing the MTL. |
 | `test_vmr_format.py` | `parse_vmr`/`build_vmr` (all attributes, regex fallback, escaping, round trip), `_read_text`, `list_presets`. |

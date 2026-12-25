@@ -19,6 +19,7 @@
     communityFolder: "",    // the Community folder the user chose ("": the MTL is found automatically)
     updateIgnored: false,   // "Ignore" was clicked in the update prompt (for this run)
     checkForUpdates: true,
+    alwaysRemoveGroundHandling: false,  // "Always remove the ground handling": every saved VMR removes it from the models too
     settingsLoaded: false,  // the settings of the last run are applied; only then are changes sent back
     settingsSent: "",       // the settings last sent to the server, so that unchanged settings are not written again
     rulesLoaded: false,     // my rules came from the server; only then are changes sent back
@@ -121,7 +122,8 @@
 
   // ---------------------------------------------------------------- settings of the last run
   function currentSettings() {
-    return { fileName: $("fileName").value.trim(), selectedPresets: [...state.selectedPresets], mtlRules: { enabled: state.mtl.enabled, mode: state.mtl.mode }, checkForUpdates: state.checkForUpdates };
+    return { fileName: $("fileName").value.trim(), selectedPresets: [...state.selectedPresets], mtlRules: { enabled: state.mtl.enabled, mode: state.mtl.mode }, checkForUpdates: state.checkForUpdates,
+      alwaysRemoveGroundHandling: state.alwaysRemoveGroundHandling };
   }
 
   function applySettings(settings) {
@@ -130,6 +132,8 @@
     if (settings.mtlRules) state.mtl = { enabled: Boolean(settings.mtlRules.enabled), mode: settings.mtlRules.mode === "all" ? "all" : "standard" };
     state.checkForUpdates = settings.checkForUpdates !== false;
     $("checkUpdates").checked = state.checkForUpdates;
+    state.alwaysRemoveGroundHandling = settings.alwaysRemoveGroundHandling === true;
+    $("groundAlways").checked = state.alwaysRemoveGroundHandling;
     state.settingsSent = JSON.stringify(currentSettings());
     state.settingsLoaded = true;
   }
@@ -276,6 +280,75 @@
       ignore.disabled = false;
       ignore.textContent = "Close";
     }
+  }
+
+  // ---------------------------------------------------------------- ground handling
+  // Some MTL models have stairs, trucks and chocks built in that show when the aircraft is parked. vmr_gui.py takes
+  // them out of the models of the MTL in use, or puts back its backups (create_vmr.py does the work, see "Ground
+  // handling" there). Without an action it only tells how the models stand.
+  async function groundHandling(action) {
+    const result = $("groundHandlingResult");
+    $("groundRemove").disabled = $("groundRestore").disabled = true;
+    if (action) result.textContent = action === "remove" ? "Removing the ground handling…" : "Putting the ground handling back…";
+    try {
+      const status = action ? await api("/api/ground-handling", { action: action }) : await api("/api/ground-handling");
+      renderGroundHandling(status);
+      if (action) result.textContent = groundHandlingReportText(action, status.report);
+      return status;
+    } catch (err) {
+      result.textContent = "Could not change the ground handling: " + err.message;
+      $("groundRemove").disabled = $("groundRestore").disabled = false;
+      return null;
+    }
+  }
+
+  // "Always remove the ground handling": called after every VMR that was saved (Save to output folder, Save as, the
+  // browser download). Only a change or a problem is added to the save message; nothing to do says nothing.
+  async function removeGroundHandlingAfterSave() {
+    if (!state.alwaysRemoveGroundHandling || state.liveries.size === 0) return;
+    const status = await groundHandling("remove");
+    if (!status) $("saveResult").textContent += "\n" + $("groundHandlingResult").textContent;
+    else if (status.report.removed.length || status.report.failed.length) $("saveResult").textContent += "\n" + groundHandlingReportText("remove", status.report);
+  }
+
+  function renderGroundHandling(status) {
+    $("groundHandling").hidden = !status.available;
+    $("groundHandlingInfo").textContent = groundHandlingText(status);
+    $("groundRemove").disabled = !status.available || status.present.length === 0;
+    $("groundRestore").disabled = !status.available || !status.backupExists;
+  }
+
+  // "SimObjects/Airplanes/IVAO_B738/model/model.gltf" -> "B738"; a model with several model files is named once
+  function groundHandlingModels(paths) {
+    const names = paths.map((path) => (path.split("/")[2] || path).replace(/^IVAO_/, ""));
+    return names.filter((name, i) => names.indexOf(name) === i).join(", ");
+  }
+
+  function groundHandlingText(status) {
+    if (!status.available) return "";
+    const lines = [];
+    if (status.present.length) lines.push("With ground handling: " + groundHandlingModels(status.present) + ".");
+    if (status.removed.length) lines.push("Ground handling removed: " + groundHandlingModels(status.removed) + ".");
+    if (status.present.length && status.removed.length) lines.push("An update with the MTL Installer brings the ground handling back; remove it again to take it out of the updated models too.");
+    if (!status.present.length && !status.removed.length) lines.push("No model of this MTL has ground handling built in.");
+    if (status.damaged.length) lines.push("These model files can't be read: " + status.damaged.join(", ") + ".");
+    if (status.backupExists) lines.push("Backup: " + status.backup);
+    return lines.join("\n");
+  }
+
+  function groundHandlingReportText(action, report) {
+    const lines = [];
+    if (action === "remove") {
+      if (report.removed.length) lines.push("Removed from " + report.removed.length + " model files. You see it the next time you start the simulator.");
+      else if (report.already) lines.push("The ground handling is already removed from all " + report.already + " model files that have it.");
+      else if (!report.failed.length) lines.push("No model of this MTL has ground handling built in, so nothing was changed.");
+    } else {
+      if (report.restored.length) lines.push("Put back into " + report.restored.length + " model files. You see it the next time you start the simulator.");
+      if (report.dropped.length) lines.push("The MTL Installer has replaced " + report.dropped.length + " model files since, so they have their ground handling again; their old backups were deleted.");
+      if (!report.restored.length && !report.dropped.length && !report.failed.length) lines.push("There is no ground handling to put back.");
+    }
+    for (const [path, reason] of report.failed) lines.push("Could not change " + path + ": " + reason);
+    return lines.join("\n");
   }
 
   // Messages about the last run that the user should read once (settings reset, rules changed by the MTL).
@@ -636,7 +709,9 @@
       savedTo(result);
     } catch (err) {
       $("saveResult").textContent = "Error: " + err.message;
+      return;
     }
+    await removeGroundHandlingAfterSave();
   }
 
   // After saving, the server remembers the folder and the name; the page shows them for the next save.
@@ -655,7 +730,7 @@
       try {
         const result = await window.pywebview.api.save_as($("fileName").value || "custom.vmr", buildVmr(rules, outputComment()));
         if (result.error) $("saveResult").textContent = "Error: " + result.error;
-        else if (!result.cancelled) { $("saveResult").textContent = savedMessage(result.path); savedTo(result); }
+        else if (!result.cancelled) { $("saveResult").textContent = savedMessage(result.path); savedTo(result); await removeGroundHandlingAfterSave(); }
       } catch (err) {
         $("saveResult").textContent = "Error: " + err;
       }
@@ -666,6 +741,7 @@
     document.body.append(link);
     link.click();
     link.remove();
+    await removeGroundHandlingAfterSave();
   }
 
   // ---------------------------------------------------------------- library
@@ -831,6 +907,7 @@
         setStatus("No IVAO MTL found. Presets and manual rules still work.", true);
       }
       renderErrors(data.errors);
+      if (data.libraryFound) groundHandling(null);
       checkForUpdate(false);
     } catch (err) {
       setStatus("Could not load data from the server: " + err.message, true);
@@ -860,6 +937,9 @@
   $("fileName").addEventListener("input", () => { saveDraft(); renderSteps(); });
   $("checkUpdates").addEventListener("change", () => { state.checkForUpdates = $("checkUpdates").checked; saveSettings(); });
   $("checkNow").addEventListener("click", () => checkForUpdate(true));
+  $("groundRemove").addEventListener("click", () => groundHandling("remove"));
+  $("groundAlways").addEventListener("change", () => { state.alwaysRemoveGroundHandling = $("groundAlways").checked; saveSettings(); });
+  $("groundRestore").addEventListener("click", () => groundHandling("restore"));
   $("search").addEventListener("input", renderLibrary);
   $("importFile").addEventListener("change", (e) => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ""; });
   init();

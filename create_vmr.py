@@ -7,8 +7,12 @@
 
 import configparser
 import getopt
+import hashlib
+import json
 import os
 import re
+import shutil
+import stat
 from pathlib import Path
 import sys
 import traceback
@@ -22,6 +26,10 @@ output_file = "ivaomtl.vmr"
 log_file = "create_vmr.log"
 lib = "ivao"
 pause_at_end = True
+# --remove-ground-handling takes the built-in ground vehicles out of the MTL models, --restore-ground-handling puts
+# back what an earlier run took out (see "Ground handling" below). Without either, the models are not touched.
+remove_ground_handling = False
+restore_ground_handling = False
 # For the IVAO library the script writes two files next to each other in output_directory:
 #   <output_file>            the complete VMR with every livery
 #   <stem>_standard.vmr      the VMR with the standard airline liveries only
@@ -64,7 +72,7 @@ class Tee:
 # The command line part (log file, options) runs only when the script is started directly.
 # vmr_gui.py imports this file to reuse the livery rules below without running anything.
 def parse_command_line():
-    global verbose, models_directory, output_directory, output_file, lib, pause_at_end
+    global verbose, models_directory, output_directory, output_file, lib, pause_at_end, remove_ground_handling, restore_ground_handling
     try:
         log = open(log_file, "w", encoding="utf-8")
         sys.stdout = Tee(sys.__stdout__, log)
@@ -75,7 +83,7 @@ def parse_command_line():
 
     argsList = sys.argv[1:]
     options = "d:o:vl:p:n"
-    long_options = ['directory=', 'output=', 'verbose', 'library=', 'output-directory=', 'no-pause']
+    long_options = ['directory=', 'output=', 'verbose', 'library=', 'output-directory=', 'no-pause', 'remove-ground-handling', 'restore-ground-handling']
 
     try:
         arguments, values = getopt.getopt(argsList, options, long_options)
@@ -101,6 +109,10 @@ def parse_command_line():
                 output_directory = Path(currentValue)
             elif currentArgument in ("-n", "--no-pause"):
                 pause_at_end = False
+            elif currentArgument == "--remove-ground-handling":
+                remove_ground_handling = True
+            elif currentArgument == "--restore-ground-handling":
+                restore_ground_handling = True
 
         print("Output to: " + os.path.abspath(output_directory / output_file))
     except getopt.error as err:
@@ -371,6 +383,335 @@ def fix_version_section(file_to_read):
             return False
     return changed
 
+# Ground handling.
+#
+# Some MTL models have the ground handling of a parked aircraft built into the model: stairs, a fuel truck, a
+# catering truck, a tug, belt loaders, baggage carts, chocks and cones (IVAO_A20N_CFML, IVAO_A333_PW, IVAO_A346,
+# IVAO_A359, IVAO_B738, IVAO_B753_AIG and others). They all hang under one top-level node of model.gltf,
+# "groundservice" ("groundservice.002" in the A346 and the B753, plus "groundservice_front" in the A359), which
+# model.xml shows when the engines are off and the aircraft stands still. The A332 and A333 with GE engines only
+# have chocks and cones ("chocksandcones"), the Rafale a ladder ("ladder").
+# --remove-ground-handling takes these nodes out of the scene of the model, so the simulator never draws them.
+# Only the list of top-level nodes ("scenes") in model.gltf is rewritten: the nodes themselves, model.bin and every
+# other byte of the file stay as they are, and the interactive points in flight_model.cfg (where the simulator's
+# own fuel truck and ground power unit connect) are not touched. Nothing under such a node is part of the aircraft,
+# because the node is hidden whenever the engines run. (In the B738 and the A333 the PILOT_0 and PILOT_1 nodes are
+# the drivers of the fuel and catering trucks; they go with the trucks.)
+# The simulator reads the size and date of every file of the package from layout.json, so the entries of the
+# changed files are updated there.
+#
+# Before a file is changed, it is copied into ground_handling_backup in the MTL folder (layout.json too), and
+# backup.json there remembers what the script wrote. --restore-ground-handling puts the backups back, but only where
+# the file is still the one the script wrote: when the MTL Installer has replaced a model in the meantime, the new
+# file is kept and the old backup is thrown away. When nothing is left to put back, the backup folder is removed.
+# A run with neither option doesn't touch the models.
+#
+# vmr_gui.py has the same two actions as buttons. It calls the functions below with the MTL folder it uses, and
+# each call returns its own report, so the script and the GUI always change the models the same way.
+GROUND_HANDLING_NODE = re.compile(r"^(groundservice|groundservice_front|chocksandcones|ladder)(\.\d+)?$")
+# A model.gltf without one of these words has no ground handling, and is not read as JSON at all.
+GROUND_HANDLING_WORDS = (b"groundservice", b"chocksandcones", b"ladder")
+GROUND_HANDLING_BACKUP = "ground_handling_backup"
+BACKUP_LIST = "backup.json"
+UTF8_BOM = b"\xef\xbb\xbf"
+# layout.json keeps the time a file was last written as a Windows file time: 100 ns steps since 1601.
+FILETIME_1970 = 116444736000000000
+
+# The report of the last run of the script (see ground_handling_report).
+ground_handling_result = None
+
+def ground_handling_report():
+    """What one removal or restore did. Paths are relative to the MTL folder, with "/"."""
+    return {
+        "removed": [],    # (path, [names of the nodes taken out])
+        "already": 0,     # model files the ground handling was already taken out of in an earlier run
+        "restored": [],   # paths
+        "dropped": [],    # paths whose backup was thrown away because the MTL Installer has replaced the file since
+        "failed": [],     # (path, reason)
+    }
+
+def json_member_span(text, key):
+    """The start and end of the value of the top-level member key of the JSON object in text, or None.
+    Used to rewrite one member without writing the rest of the file again."""
+    decoder = json.JSONDecoder()
+    space = re.compile(r"\s*")
+    i = space.match(text, 0).end()
+    if text[i:i + 1] != "{":
+        return None
+    i = space.match(text, i + 1).end()
+    while i < len(text) and text[i] != "}":
+        name, i = decoder.raw_decode(text, i)
+        i = space.match(text, i).end() + 1  # the ":"
+        start = space.match(text, i).end()
+        value, end = decoder.raw_decode(text, start)
+        if name == key:
+            return start, end
+        i = space.match(text, end).end()
+        if text[i:i + 1] == ",":
+            i = space.match(text, i + 1).end()
+    return None
+
+def detach_ground_handling(text):
+    """Takes the ground handling nodes (GROUND_HANDLING_NODE) out of the scenes of the model.gltf in text.
+    Returns (new text, [names of the nodes taken out]); the text is returned unchanged when there are none.
+    Only the "scenes" member is written again, because the json module would change how the numbers in the
+    rest of the file are written (0.16666666666666667 becomes 0.16666666666666666)."""
+    gltf = json.loads(text)
+    if not isinstance(gltf, dict) or not isinstance(gltf.get("nodes"), list) or not isinstance(gltf.get("scenes"), list):
+        return text, []
+    nodes = gltf["nodes"]
+    def is_ground_handling(index):
+        return (type(index) is int and 0 <= index < len(nodes) and isinstance(nodes[index], dict)
+                and GROUND_HANDLING_NODE.match(str(nodes[index].get("name", ""))) is not None)
+    removed = []
+    for scene in gltf["scenes"]:
+        if isinstance(scene, dict) and isinstance(scene.get("nodes"), list):
+            removed += [nodes[index]["name"] for index in scene["nodes"] if is_ground_handling(index)]
+            scene["nodes"] = [index for index in scene["nodes"] if not is_ground_handling(index)]
+    if len(removed) == 0:
+        return text, []
+    start, end = json_member_span(text, "scenes")
+    return text[:start] + json.dumps(gltf["scenes"], separators=(",", ":"), ensure_ascii=False) + text[end:], removed
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+def model_files(airplanes):
+    """The model.gltf files of the models in airplanes (the MTL's SimObjects/Airplanes), in a fixed order."""
+    return sorted(Path(airplanes).resolve().glob("*/model*/*.gltf"))
+
+def read_backup_list(backup, report):
+    """The files in the backup: {path in the package: {"original", "changed": SHA-256, "layout": the
+    original layout.json entry or None, "nodes": [...]}}. None when backup.json exists but can't be read, so
+    that the backups are never overwritten or thrown away because of a damaged list."""
+    path = backup / BACKUP_LIST
+    if not path.exists():
+        return {}
+    try:
+        files = json.loads(path.read_text(encoding="utf-8")).get("files")
+        if isinstance(files, dict) and all(isinstance(entry, dict) for entry in files.values()):
+            return files
+    except (OSError, ValueError, AttributeError):
+        pass
+    report["failed"].append((str(path), "the list of backups can't be read, so the ground handling was neither removed nor put back"))
+    return None
+
+def write_backup_list(backup, files):
+    backup.mkdir(parents=True, exist_ok=True)
+    (backup / BACKUP_LIST).write_text(json.dumps({"files": files}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+def read_layout(package, report):
+    """(bytes, data, {lower-case path: entry}) of layout.json, or None when there is none or it can't be read."""
+    path = package / "layout.json"
+    try:
+        raw = path.read_bytes()
+        data = json.loads(raw.decode("utf-8-sig"))
+        entries = {str(entry.get("path", "")).replace("\\", "/").lower(): entry
+                   for entry in data.get("content", []) if isinstance(entry, dict)}
+        return raw, data, entries
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, AttributeError) as err:
+        report["failed"].append((str(path), "can't be read (" + str(err) + "), so the sizes of the changed files are not updated there"))
+        return None
+
+def write_layout(package, layout, report):
+    raw, data, entries = layout
+    text = json.dumps(data, indent=2, ensure_ascii=False)
+    if b"\r\n" in raw:
+        text = text.replace("\n", "\r\n")
+    try:
+        (package / "layout.json").write_bytes((UTF8_BOM if raw.startswith(UTF8_BOM) else b"") + text.encode("utf-8"))
+    except OSError as err:
+        report["failed"].append((str(package / "layout.json"), "could not be written: " + str(err)))
+
+def make_writable(path):
+    if path.exists():
+        os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+
+def file_layout_entry(path):
+    info = path.stat()
+    return {"size": info.st_size, "date": info.st_mtime_ns // 100 + FILETIME_1970}
+
+def remove_ground_handling_from(airplanes, report=None):
+    """Takes the ground handling out of every model in airplanes (the MTL's SimObjects/Airplanes) that has it,
+    with a backup first. Returns the report (see ground_handling_report)."""
+    report = report if report is not None else ground_handling_report()
+    package = Path(airplanes).resolve().parent.parent
+    backup = package / GROUND_HANDLING_BACKUP
+    files = read_backup_list(backup, report)
+    if files is None:
+        return report
+    layout = read_layout(package, report)
+    changed = []
+    for path in model_files(airplanes):
+        name = path.relative_to(package).as_posix()
+        try:
+            raw = path.read_bytes()
+            if not any(word in raw for word in GROUND_HANDLING_WORDS):
+                continue
+            text, removed = detach_ground_handling(raw.decode("utf-8-sig"))
+            if len(removed) == 0:
+                if name in files and files[name].get("changed") == sha256(raw):
+                    report["already"] += 1
+                continue
+            data = (UTF8_BOM if raw.startswith(UTF8_BOM) else b"") + text.encode("utf-8")
+        except (OSError, ValueError, UnicodeDecodeError) as err:
+            report["failed"].append((name, str(err)))
+            continue
+        # The backup comes first, so that a file is never changed without one. A file the MTL Installer has
+        # replaced since an earlier run gets a new backup in place of the old one.
+        copy = backup / name
+        try:
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            make_writable(copy)
+            shutil.copy2(path, copy)
+            make_writable(copy)  # copy2 also copies "read-only", and the backup must be deletable later
+            original_entry = layout[2].get(name.lower()) if layout else None
+            files[name] = {"original": sha256(raw), "changed": sha256(data), "nodes": removed,
+                           "layout": {key: original_entry.get(key) for key in ("size", "date")} if original_entry else None}
+            write_backup_list(backup, files)
+            path.write_bytes(data)
+        except OSError as err:
+            report["failed"].append((name, str(err)))
+            # The file was not changed: forget its backup, so that a later restore doesn't think the Installer
+            # replaced it. (An older backup of the same file is no use either: the file has its ground handling again.)
+            try:
+                files.pop(name, None)
+                if copy.exists():
+                    copy.unlink()
+                write_backup_list(backup, files)
+            except OSError:
+                pass
+            continue
+        changed.append(path)
+        report["removed"].append((name, removed))
+        if verbose: print("  Ground handling removed from " + name + ": " + ", ".join(removed))
+    if len(changed) > 0 and layout:
+        try:
+            if not (backup / "layout.json").exists():
+                shutil.copy2(package / "layout.json", backup / "layout.json")
+                make_writable(backup / "layout.json")
+            for path in changed:
+                entry = layout[2].get(path.relative_to(package).as_posix().lower())
+                if entry is not None:
+                    entry.update(file_layout_entry(path))
+            write_layout(package, layout, report)
+        except OSError as err:
+            report["failed"].append((str(package / "layout.json"), str(err)))
+    return report
+
+def restore_ground_handling_to(airplanes, report=None):
+    """Puts back the backups of the files that are still the ones a removal wrote, and throws away the backups
+    of files that were replaced since. Returns the report (see ground_handling_report)."""
+    report = report if report is not None else ground_handling_report()
+    package = Path(airplanes).resolve().parent.parent
+    backup = package / GROUND_HANDLING_BACKUP
+    if not backup.is_dir():
+        return report
+    files = read_backup_list(backup, report)
+    if files is None:
+        return report
+    layout = read_layout(package, report)
+    restored = []
+    for name, entry in sorted(files.items()):
+        path = package / name
+        copy = backup / name
+        try:
+            if not path.is_file() or sha256(path.read_bytes()) != entry.get("changed"):
+                # The MTL Installer has replaced (or removed) the file since: it has its ground handling again.
+                # If layout.json still has the size this script wrote, it gets the size of the new file.
+                report["dropped"].append(name)
+                if path.is_file():
+                    restored.append((path, None))
+            elif not copy.is_file() or sha256(copy.read_bytes()) != entry.get("original"):
+                # Keep the entry, so that this is reported again: the model stays without its ground handling
+                # until the MTL Installer replaces it.
+                report["failed"].append((name, "the backup " + str(copy) + " is missing or damaged, so the file was left as it is"))
+                continue
+            else:
+                shutil.copy2(copy, path)
+                restored.append((path, entry.get("layout")))
+                report["restored"].append(name)
+                if verbose: print("  Ground handling put back into " + name)
+            del files[name]
+            if copy.exists():
+                copy.unlink()
+        except OSError as err:
+            report["failed"].append((name, str(err)))
+    if len(restored) > 0 and layout:
+        layout_changed = False
+        for path, original_entry in restored:
+            entry = layout[2].get(path.relative_to(package).as_posix().lower())
+            if entry is None:
+                continue
+            if original_entry:
+                entry.update(original_entry)
+                layout_changed = True
+            elif entry.get("size") != path.stat().st_size:
+                entry.update(file_layout_entry(path))
+                layout_changed = True
+        if layout_changed:
+            write_layout(package, layout, report)
+    try:
+        if len(files) == 0:
+            shutil.rmtree(backup)
+        else:
+            write_backup_list(backup, files)
+    except OSError as err:
+        report["failed"].append((str(backup), str(err)))
+    return report
+
+def ground_handling_status(airplanes):
+    """How the models in airplanes stand: {"present": paths of the model files that still have ground handling,
+    "removed": paths of those it was taken out of (still the files the removal wrote), "damaged": paths of model
+    files that can't be read}. Changes nothing."""
+    package = Path(airplanes).resolve().parent.parent
+    report = ground_handling_report()
+    files = read_backup_list(package / GROUND_HANDLING_BACKUP, report) or {}
+    status = {"present": [], "removed": [], "damaged": []}
+    for path in model_files(airplanes):
+        name = path.relative_to(package).as_posix()
+        try:
+            raw = path.read_bytes()
+            if name in files and files[name].get("changed") == sha256(raw):
+                status["removed"].append(name)
+            elif any(word in raw for word in GROUND_HANDLING_WORDS) and detach_ground_handling(raw.decode("utf-8-sig"))[1]:
+                status["present"].append(name)
+        except (OSError, ValueError, UnicodeDecodeError):
+            status["damaged"].append(name)
+    return status
+
+def print_ground_handling(report, airplanes, removing):
+    backup = Path(airplanes).resolve().parent.parent / GROUND_HANDLING_BACKUP
+    if len(report["removed"]) > 0:
+        print("\n\nThe ground handling (stairs, trucks, tug, baggage carts, chocks) was removed from " + str(len(report["removed"])) + " model files:")
+        for name, nodes in report["removed"]:
+            print(name)
+        print("You see the change the next time you start the simulator. The original files are in " + str(backup) + ".")
+        print("An update with the IVAO MTL Installer can bring the ground handling back: then run the script with --remove-ground-handling again.")
+        print("To put the ground handling back, run the script with --restore-ground-handling.")
+    elif removing:
+        if report["already"] > 0:
+            print("\n\nThe ground handling is already removed from all " + str(report["already"]) + " model files that have it.")
+        elif len(report["failed"]) == 0:
+            print("\n\nNo model of this MTL has ground handling built in, so nothing was changed.")
+    if len(report["restored"]) > 0:
+        print("\n\nThe ground handling was put back into " + str(len(report["restored"])) + " model files (you see it the next time you start the simulator):")
+        for name in report["restored"]:
+            print(name)
+        print("To remove it again, run the script with --remove-ground-handling.")
+    elif not removing and len(report["dropped"]) == 0 and len(report["failed"]) == 0:
+        print("\n\nThere is no ground handling to put back: it was never removed, or it is back already.")
+    if len(report["dropped"]) > 0:
+        print("\n\nThe IVAO MTL Installer has replaced these model files since the ground handling was removed, so they have it again and their old backups were deleted:")
+        for name in report["dropped"]:
+            print(name)
+    if len(report["failed"]) > 0:
+        print("\n\nThe ground handling could not be changed in these files:")
+        for name, reason in report["failed"]:
+            print(name + ": " + reason)
+
 # Reads all the aircraft.cfg files from the directory models_directory.
 # Assemble all the aircraft.cfg entries into a dictionary with format: model_list[CallsignPrefix][TypeCode][ModelName]
 def create_model_list():
@@ -545,6 +886,18 @@ def main():
             print(file)
         print("Usually this is because of an error where the file says [VERSION]. See GitHub for more details.")
         print("The VMR was still created but aircraft of this type will not show up unless the problem is fixed and the script is run again.")
+    # The ground handling comes after the VMRs, so that a problem with a model file never stops the VMR.
+    global ground_handling_result
+    if remove_ground_handling and restore_ground_handling:
+        print("\n\n--remove-ground-handling and --restore-ground-handling can't be used together, so the models were not changed.")
+    elif (remove_ground_handling or restore_ground_handling) and lib != "ivao":
+        print("\n\n--remove-ground-handling and --restore-ground-handling work with the IVAO MTL only, so nothing was changed.")
+    elif remove_ground_handling:
+        ground_handling_result = remove_ground_handling_from(models_directory)
+        print_ground_handling(ground_handling_result, models_directory, True)
+    elif restore_ground_handling:
+        ground_handling_result = restore_ground_handling_to(models_directory)
+        print_ground_handling(ground_handling_result, models_directory, False)
 
 if __name__ == "__main__":
     parse_command_line()

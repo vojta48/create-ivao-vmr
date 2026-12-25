@@ -181,7 +181,8 @@ class BuildFilesTest(unittest.TestCase):
         # Users drop create_vmr.py alone into their MTL folder: standard library imports only (AGENTS.md, invariant 2)
         source = (ROOT / "create_vmr.py").read_text(encoding="utf-8")
         imports = set(re.findall(r"^(?:import|from) (\w+)", source, re.M))
-        self.assertLessEqual(imports, {"configparser", "getopt", "os", "re", "pathlib", "sys", "traceback", "collections"})
+        self.assertLessEqual(imports, {"configparser", "getopt", "os", "re", "pathlib", "sys", "traceback", "collections",
+                                       "hashlib", "json", "shutil", "stat"})
 
 
 if __name__ == "__main__":
