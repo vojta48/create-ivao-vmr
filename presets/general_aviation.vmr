@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModelMatchRuleSet>
-<!-- Light aircraft, helicopters, gyroplanes, motor gliders, amphibians, propeller twins and business jets missing from the IVAO MTL, shown as the closest model it has. The aircraft type decides, not the livery. Some rare types are a best guess or left out. If you also use FSLTL or another model library, save this preset as a separate VMR and put it below that library in vPilot. -->
+<!-- Light aircraft, helicopters, gyroplanes, motor gliders, amphibians, propeller twins and business jets missing from the IVAO MTL, shown as the closest model it has. The aircraft type decides, not the livery. Some rare types are a best guess or left out. -->
 <!-- Small high-wing trainers, as the Cessna 152 -->
 <ModelMatchRule TypeCode="C150" ModelName="C152" />
 <ModelMatchRule TypeCode="C162" ModelName="C152" />
