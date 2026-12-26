@@ -1,0 +1,1867 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelMatchRuleSet>
+<!-- General aviation types missing from the IVAO MTL, shown as the closest model it has: light aircraft, helicopters, gyroplanes, motor gliders, amphibians, piston and turboprop twins and business jets. The aircraft type decides, not the livery. Types the MTL already covers are not repeated here. Airliners, combat aircraft, drones and rare types whose look could not be verified are left out. -->
+<!-- Small high-wing trainers, as the Cessna 152 -->
+<ModelMatchRule TypeCode="C150" ModelName="C152" />
+<ModelMatchRule TypeCode="C162" ModelName="C152" />
+<ModelMatchRule TypeCode="SA7" ModelName="C152" />
+<ModelMatchRule TypeCode="VR7" ModelName="C152" />
+<!-- High wing, nose wheel, up to four seats, as the Cessna 172 -->
+<ModelMatchRule TypeCode="AIRD" ModelName="C172" />
+<ModelMatchRule TypeCode="C175" ModelName="C172" />
+<ModelMatchRule TypeCode="C182" ModelName="C172" />
+<ModelMatchRule TypeCode="C72R" ModelName="C172" />
+<ModelMatchRule TypeCode="C82R" ModelName="C172" />
+<ModelMatchRule TypeCode="C82S" ModelName="C172" />
+<ModelMatchRule TypeCode="C82T" ModelName="C172" />
+<ModelMatchRule TypeCode="CAR" ModelName="C172" />
+<ModelMatchRule TypeCode="G180" ModelName="C172" />
+<ModelMatchRule TypeCode="L11E" ModelName="C172" />
+<ModelMatchRule TypeCode="LARK" ModelName="C172" />
+<ModelMatchRule TypeCode="M308" ModelName="C172" />
+<ModelMatchRule TypeCode="NDAC" ModelName="C172" />
+<ModelMatchRule TypeCode="NDAT" ModelName="C172" />
+<ModelMatchRule TypeCode="OSCR" ModelName="C172" />
+<ModelMatchRule TypeCode="P57" ModelName="C172" />
+<ModelMatchRule TypeCode="PA22" ModelName="C172" />
+<ModelMatchRule TypeCode="RGNT" ModelName="C172" />
+<ModelMatchRule TypeCode="SLH4" ModelName="C172" />
+<ModelMatchRule TypeCode="SYMP" ModelName="C172" />
+<ModelMatchRule TypeCode="VO10" ModelName="C172" />
+<ModelMatchRule TypeCode="Y112" ModelName="C172" />
+<!-- Larger high-wing singles with a nose wheel, as the Cessna 207 -->
+<ModelMatchRule TypeCode="C06T" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="C07T" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="C10T" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="C205" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="C206" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="C210" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="CENT" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="E400" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="FBA2" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="GA8" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="GAVI" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="LA60" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="P210" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="STAL" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="T206" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<ModelMatchRule TypeCode="T210" ModelName="C207ZZZ//C207ZZZ2//C207ZZZ3" />
+<!-- High wing with a smooth, modern fuselage and a nose wheel, as the Tecnam Bravo -->
+<ModelMatchRule TypeCode="BD4" ModelName="BRAV" />
+<ModelMatchRule TypeCode="BR61" ModelName="BRAV" />
+<ModelMatchRule TypeCode="C177" ModelName="BRAV" />
+<ModelMatchRule TypeCode="C77R" ModelName="BRAV" />
+<ModelMatchRule TypeCode="GLSP" ModelName="BRAV" />
+<ModelMatchRule TypeCode="GLST" ModelName="BRAV" />
+<ModelMatchRule TypeCode="INCQ" ModelName="BRAV" />
+<ModelMatchRule TypeCode="M108" ModelName="BRAV" />
+<ModelMatchRule TypeCode="P208" ModelName="BRAV" />
+<ModelMatchRule TypeCode="PAR4" ModelName="BRAV" />
+<ModelMatchRule TypeCode="SB7" ModelName="BRAV" />
+<ModelMatchRule TypeCode="TWEN" ModelName="BRAV" />
+<!-- Bush aircraft with a nose wheel, as the NXCub -->
+<ModelMatchRule TypeCode="TNDR" ModelName="CC19" />
+<!-- Classic light high-wing aircraft, as the Piper Cub -->
+<ModelMatchRule TypeCode="ACAR" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="ACED" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="ADVE" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AERK" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AIGT" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="ALPI" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AR11" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AR15" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AR50" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AR5T" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AR65" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AR6T" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AS80" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AU11" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUJ2" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUJ4" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUS3" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUS4" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUS5" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUS6" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUS7" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="AUS9" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="B60" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="BL11" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CAMP" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CAW" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CDC6" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CH3" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CLDS" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CNUK" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="COUG" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CP65" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="CRBN" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="D4" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="D5" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="D6" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="D8" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="DAKH" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="DH80" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="DH85" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="DUCE" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="DWD2" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="E2CB" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="EBOY" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="EC6" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="ELST" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="FA24" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="FIKD" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="FIKE" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="FNKB" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="HEAD" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="HORZ" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="J1" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="J2" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="J4" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="J5" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="JACE" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="JUN2" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="KERO" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="KK60" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="KZ3" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="KZ7" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="L5" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="L8" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="LM5X" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="M110" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MAJR" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MB70" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MB80" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MC90" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MCUL" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MS23" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MS31" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="MSAI" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="N3" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="N340" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="NC85" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PA11" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PA15" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PA16" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PA17" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PARL" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PAUL" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PLUS" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="PO60" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="RA14" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="RA17" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="RW19" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="RW20" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="S1" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="S10" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="SA50" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="SA6" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="SACE" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="SF23" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="SKYR" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="SPDR" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="SPST" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TA20" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TAIL" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TAYA" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TAYB" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TAYD" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TERM" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TF19" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TF21" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="TF22" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="W5BC" ModelName="J3  ZZZ" />
+<ModelMatchRule TypeCode="YL15" ModelName="J3  ZZZ" />
+<!-- High-wing aircraft with struts and a tail wheel, as the Aero Boero 115 -->
+<ModelMatchRule TypeCode="AB15" ModelName="AB11" />
+<ModelMatchRule TypeCode="AB18" ModelName="AB11" />
+<ModelMatchRule TypeCode="AB95" ModelName="AB11" />
+<ModelMatchRule TypeCode="AM3" ModelName="AB11" />
+<ModelMatchRule TypeCode="BCMP" ModelName="AB11" />
+<ModelMatchRule TypeCode="BEA5" ModelName="AB11" />
+<ModelMatchRule TypeCode="BEAR" ModelName="AB11" />
+<ModelMatchRule TypeCode="BL8" ModelName="AB11" />
+<ModelMatchRule TypeCode="BLSA" ModelName="AB11" />
+<ModelMatchRule TypeCode="BPAT" ModelName="AB11" />
+<ModelMatchRule TypeCode="C120" ModelName="AB11" />
+<ModelMatchRule TypeCode="C140" ModelName="AB11" />
+<ModelMatchRule TypeCode="C170" ModelName="AB11" />
+<ModelMatchRule TypeCode="C180" ModelName="AB11" />
+<ModelMatchRule TypeCode="C185" ModelName="AB11" />
+<ModelMatchRule TypeCode="CA3" ModelName="AB11" />
+<ModelMatchRule TypeCode="CA4" ModelName="AB11" />
+<ModelMatchRule TypeCode="CAD4" ModelName="AB11" />
+<ModelMatchRule TypeCode="CC11" ModelName="AB11" />
+<ModelMatchRule TypeCode="CH7A" ModelName="AB11" />
+<ModelMatchRule TypeCode="CH7B" ModelName="AB11" />
+<ModelMatchRule TypeCode="CHR1" ModelName="AB11" />
+<ModelMatchRule TypeCode="CHR4" ModelName="AB11" />
+<ModelMatchRule TypeCode="CMAS" ModelName="AB11" />
+<ModelMatchRule TypeCode="F156" ModelName="AB11" />
+<ModelMatchRule TypeCode="HUSK" ModelName="AB11" />
+<ModelMatchRule TypeCode="IA46" ModelName="AB11" />
+<ModelMatchRule TypeCode="IR24" ModelName="AB11" />
+<ModelMatchRule TypeCode="L11" ModelName="AB11" />
+<ModelMatchRule TypeCode="L60" ModelName="AB11" />
+<ModelMatchRule TypeCode="LEV2" ModelName="AB11" />
+<ModelMatchRule TypeCode="LEV4" ModelName="AB11" />
+<ModelMatchRule TypeCode="M4" ModelName="AB11" />
+<ModelMatchRule TypeCode="M5" ModelName="AB11" />
+<ModelMatchRule TypeCode="M6" ModelName="AB11" />
+<ModelMatchRule TypeCode="M7" ModelName="AB11" />
+<ModelMatchRule TypeCode="M8" ModelName="AB11" />
+<ModelMatchRule TypeCode="M9" ModelName="AB11" />
+<ModelMatchRule TypeCode="MOGO" ModelName="AB11" />
+<ModelMatchRule TypeCode="MR25" ModelName="AB11" />
+<ModelMatchRule TypeCode="MSQ2" ModelName="AB11" />
+<ModelMatchRule TypeCode="O1" ModelName="AB11" />
+<ModelMatchRule TypeCode="P18T" ModelName="AB11" />
+<ModelMatchRule TypeCode="PA12" ModelName="AB11" />
+<ModelMatchRule TypeCode="PA14" ModelName="AB11" />
+<ModelMatchRule TypeCode="PA18" ModelName="AB11" />
+<ModelMatchRule TypeCode="PA20" ModelName="AB11" />
+<ModelMatchRule TypeCode="PL9" ModelName="AB11" />
+<ModelMatchRule TypeCode="RBEL" ModelName="AB11" />
+<ModelMatchRule TypeCode="RCAL" ModelName="AB11" />
+<ModelMatchRule TypeCode="RS21" ModelName="AB11" />
+<ModelMatchRule TypeCode="RV15" ModelName="AB11" />
+<ModelMatchRule TypeCode="S108" ModelName="AB11" />
+<ModelMatchRule TypeCode="STOR" ModelName="AB11" />
+<ModelMatchRule TypeCode="TA15" ModelName="AB11" />
+<ModelMatchRule TypeCode="UT60" ModelName="AB11" />
+<ModelMatchRule TypeCode="UT66" ModelName="AB11" />
+<ModelMatchRule TypeCode="YK12" ModelName="AB11" />
+<ModelMatchRule TypeCode="YUKN" ModelName="AB11" />
+<!-- Light fabric-covered aircraft with a tail wheel of the Kitfox kind, as the Savage Cub -->
+<ModelMatchRule TypeCode="AFOX" ModelName="SAVG" />
+<ModelMatchRule TypeCode="APUP" ModelName="SAVG" />
+<ModelMatchRule TypeCode="AVID" ModelName="SAVG" />
+<ModelMatchRule TypeCode="BMAN" ModelName="SAVG" />
+<ModelMatchRule TypeCode="CAD2" ModelName="SAVG" />
+<ModelMatchRule TypeCode="CAPL" ModelName="SAVG" />
+<ModelMatchRule TypeCode="CHP2" ModelName="SAVG" />
+<ModelMatchRule TypeCode="CRER" ModelName="SAVG" />
+<ModelMatchRule TypeCode="CTAH" ModelName="SAVG" />
+<ModelMatchRule TypeCode="CUB2" ModelName="SAVG" />
+<ModelMatchRule TypeCode="ESCP" ModelName="SAVG" />
+<ModelMatchRule TypeCode="FOX" ModelName="SAVG" />
+<ModelMatchRule TypeCode="FRNT" ModelName="SAVG" />
+<ModelMatchRule TypeCode="HIGH" ModelName="SAVG" />
+<ModelMatchRule TypeCode="HRNT" ModelName="SAVG" />
+<ModelMatchRule TypeCode="JDOE" ModelName="SAVG" />
+<ModelMatchRule TypeCode="JFOX" ModelName="SAVG" />
+<ModelMatchRule TypeCode="KFAB" ModelName="SAVG" />
+<ModelMatchRule TypeCode="KFAS" ModelName="SAVG" />
+<ModelMatchRule TypeCode="KTOO" ModelName="SAVG" />
+<ModelMatchRule TypeCode="LWIN" ModelName="SAVG" />
+<ModelMatchRule TypeCode="MAGN" ModelName="SAVG" />
+<ModelMatchRule TypeCode="MAME" ModelName="SAVG" />
+<ModelMatchRule TypeCode="MCOY" ModelName="SAVG" />
+<ModelMatchRule TypeCode="MVRK" ModelName="SAVG" />
+<ModelMatchRule TypeCode="NSTR" ModelName="SAVG" />
+<ModelMatchRule TypeCode="P130" ModelName="SAVG" />
+<ModelMatchRule TypeCode="PEGZ" ModelName="SAVG" />
+<ModelMatchRule TypeCode="RAID" ModelName="SAVG" />
+<ModelMatchRule TypeCode="RS20" ModelName="SAVG" />
+<ModelMatchRule TypeCode="SAKO" ModelName="SAVG" />
+<ModelMatchRule TypeCode="SF2" ModelName="SAVG" />
+<ModelMatchRule TypeCode="SPR2" ModelName="SAVG" />
+<ModelMatchRule TypeCode="SSTL" ModelName="SAVG" />
+<ModelMatchRule TypeCode="TRAL" ModelName="SAVG" />
+<ModelMatchRule TypeCode="TTRS" ModelName="SAVG" />
+<ModelMatchRule TypeCode="VIX" ModelName="SAVG" />
+<ModelMatchRule TypeCode="WSP" ModelName="SAVG" />
+<!-- High-wing ultralights and light sport aircraft with a nose wheel, as the Flight Design CT -->
+<ModelMatchRule TypeCode="A211" ModelName="FDCT" />
+<ModelMatchRule TypeCode="A223" ModelName="FDCT" />
+<ModelMatchRule TypeCode="AC4" ModelName="FDCT" />
+<ModelMatchRule TypeCode="AI10" ModelName="FDCT" />
+<ModelMatchRule TypeCode="ALGR" ModelName="FDCT" />
+<ModelMatchRule TypeCode="AP20" ModelName="FDCT" />
+<ModelMatchRule TypeCode="AP22" ModelName="FDCT" />
+<ModelMatchRule TypeCode="AP32" ModelName="FDCT" />
+<ModelMatchRule TypeCode="ARV1" ModelName="FDCT" />
+<ModelMatchRule TypeCode="BPUM" ModelName="FDCT" />
+<ModelMatchRule TypeCode="BUSH" ModelName="FDCT" />
+<ModelMatchRule TypeCode="C42" ModelName="FDCT" />
+<ModelMatchRule TypeCode="CH70" ModelName="FDCT" />
+<ModelMatchRule TypeCode="CH75" ModelName="FDCT" />
+<ModelMatchRule TypeCode="CH80" ModelName="FDCT" />
+<ModelMatchRule TypeCode="COLT" ModelName="FDCT" />
+<ModelMatchRule TypeCode="COY2" ModelName="FDCT" />
+<ModelMatchRule TypeCode="DUB2" ModelName="FDCT" />
+<ModelMatchRule TypeCode="ECHO" ModelName="FDCT" />
+<ModelMatchRule TypeCode="EFOX" ModelName="FDCT" />
+<ModelMatchRule TypeCode="FD2E" ModelName="FDCT" />
+<ModelMatchRule TypeCode="FDF2" ModelName="FDCT" />
+<ModelMatchRule TypeCode="FDMC" ModelName="FDCT" />
+<ModelMatchRule TypeCode="FK9" ModelName="FDCT" />
+<ModelMatchRule TypeCode="G1" ModelName="FDCT" />
+<ModelMatchRule TypeCode="G3" ModelName="FDCT" />
+<ModelMatchRule TypeCode="G97" ModelName="FDCT" />
+<ModelMatchRule TypeCode="GMGC" ModelName="FDCT" />
+<ModelMatchRule TypeCode="GUEP" ModelName="FDCT" />
+<ModelMatchRule TypeCode="GX" ModelName="FDCT" />
+<ModelMatchRule TypeCode="JAB2" ModelName="FDCT" />
+<ModelMatchRule TypeCode="JAB4" ModelName="FDCT" />
+<ModelMatchRule TypeCode="JABI" ModelName="FDCT" />
+<ModelMatchRule TypeCode="JK05" ModelName="FDCT" />
+<ModelMatchRule TypeCode="JUNR" ModelName="FDCT" />
+<ModelMatchRule TypeCode="KR30" ModelName="FDCT" />
+<ModelMatchRule TypeCode="LGND" ModelName="FDCT" />
+<ModelMatchRule TypeCode="MAGC" ModelName="FDCT" />
+<ModelMatchRule TypeCode="MC01" ModelName="FDCT" />
+<ModelMatchRule TypeCode="MD3R" ModelName="FDCT" />
+<ModelMatchRule TypeCode="MF17" ModelName="FDCT" />
+<ModelMatchRule TypeCode="MP02" ModelName="FDCT" />
+<ModelMatchRule TypeCode="MX1T" ModelName="FDCT" />
+<ModelMatchRule TypeCode="MX80" ModelName="FDCT" />
+<ModelMatchRule TypeCode="NNJA" ModelName="FDCT" />
+<ModelMatchRule TypeCode="P100" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PAR1" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PELI" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PIAE" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PIAT" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PISI" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PIVE" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PIVI" ModelName="FDCT" />
+<ModelMatchRule TypeCode="PROT" ModelName="FDCT" />
+<ModelMatchRule TypeCode="QAIL" ModelName="FDCT" />
+<ModelMatchRule TypeCode="SGRA" ModelName="FDCT" />
+<ModelMatchRule TypeCode="SIGM" ModelName="FDCT" />
+<ModelMatchRule TypeCode="SK10" ModelName="FDCT" />
+<ModelMatchRule TypeCode="SKAR" ModelName="FDCT" />
+<ModelMatchRule TypeCode="SKRA" ModelName="FDCT" />
+<ModelMatchRule TypeCode="STCH" ModelName="FDCT" />
+<ModelMatchRule TypeCode="SVNH" ModelName="FDCT" />
+<ModelMatchRule TypeCode="SYNC" ModelName="FDCT" />
+<ModelMatchRule TypeCode="TERR" ModelName="FDCT" />
+<ModelMatchRule TypeCode="TL30" ModelName="FDCT" />
+<ModelMatchRule TypeCode="TR55" ModelName="FDCT" />
+<ModelMatchRule TypeCode="UL45" ModelName="FDCT" />
+<ModelMatchRule TypeCode="URRA" ModelName="FDCT" />
+<ModelMatchRule TypeCode="VNTR" ModelName="FDCT" />
+<ModelMatchRule TypeCode="WILT" ModelName="FDCT" />
+<!-- Large radial-engined high-wing aircraft, as the Beaver -->
+<ModelMatchRule TypeCode="BROU" ModelName="DHC2" />
+<ModelMatchRule TypeCode="C190" ModelName="DHC2" />
+<ModelMatchRule TypeCode="C195" ModelName="DHC2" />
+<ModelMatchRule TypeCode="COUR" ModelName="DHC2" />
+<ModelMatchRule TypeCode="DG15" ModelName="DHC2" />
+<ModelMatchRule TypeCode="DH2T" ModelName="DHC2" />
+<ModelMatchRule TypeCode="DH3T" ModelName="DHC2" />
+<ModelMatchRule TypeCode="DHC3" ModelName="DHC2" />
+<ModelMatchRule TypeCode="EP9" ModelName="DHC2" />
+<ModelMatchRule TypeCode="FA11" ModelName="DHC2" />
+<ModelMatchRule TypeCode="L13" ModelName="DHC2" />
+<ModelMatchRule TypeCode="LYSA" ModelName="DHC2" />
+<ModelMatchRule TypeCode="MR35" ModelName="DHC2" />
+<ModelMatchRule TypeCode="MR3T" ModelName="DHC2" />
+<ModelMatchRule TypeCode="NORS" ModelName="DHC2" />
+<ModelMatchRule TypeCode="PACE" ModelName="DHC2" />
+<ModelMatchRule TypeCode="PZ01" ModelName="DHC2" />
+<ModelMatchRule TypeCode="PZ04" ModelName="DHC2" />
+<ModelMatchRule TypeCode="PZ4M" ModelName="DHC2" />
+<ModelMatchRule TypeCode="RELI" ModelName="DHC2" />
+<ModelMatchRule TypeCode="T101" ModelName="DHC2" />
+<ModelMatchRule TypeCode="T411" ModelName="DHC2" />
+<!-- High-wing STOL aircraft with a long nose, as the Pilatus Porter -->
+<ModelMatchRule TypeCode="CA1P" ModelName="PC6" />
+<ModelMatchRule TypeCode="CA1T" ModelName="PC6" />
+<ModelMatchRule TypeCode="CA6" ModelName="PC6" />
+<ModelMatchRule TypeCode="CA7P" ModelName="PC6" />
+<ModelMatchRule TypeCode="CA7T" ModelName="PC6" />
+<ModelMatchRule TypeCode="CA8" ModelName="PC6" />
+<ModelMatchRule TypeCode="DO27" ModelName="PC6" />
+<ModelMatchRule TypeCode="M7T" ModelName="PC6" />
+<ModelMatchRule TypeCode="PC6T" ModelName="PC6" />
+<ModelMatchRule TypeCode="SG92" ModelName="PC6" />
+<ModelMatchRule TypeCode="SHER" ModelName="PC6" />
+<ModelMatchRule TypeCode="SHRT" ModelName="PC6" />
+<ModelMatchRule TypeCode="SM19" ModelName="PC6" />
+<ModelMatchRule TypeCode="SM92" ModelName="PC6" />
+<ModelMatchRule TypeCode="STLN" ModelName="PC6" />
+<!-- Large biplanes, as the Antonov An-2 -->
+<ModelMatchRule TypeCode="AN3" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="BCA3" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="BO40" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="DH84" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="DH89" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="DH90" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="DW1" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="G164" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="G64T" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="M15" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="MA1" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="PL12" ModelName="AN2 ZZZ" />
+<ModelMatchRule TypeCode="SWOR" ModelName="AN2 ZZZ" />
+<!-- Vintage biplanes and First World War replicas, as the Stampe SV-4 -->
+<ModelMatchRule TypeCode="A504" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="AEA1" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="ARWF" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="AVIN" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="BE17" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="BFIT" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="BR14" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="BU31" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="C270" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CABN" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CAML" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CB1" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CG3" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CLBR" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CN12" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CPUP" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="CYGT" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="D25" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="D7" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="DDUC" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="DH60" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="DH82" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="DH83" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="DH87" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="DR1" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="DSLK" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="ELF" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="ES13" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="F3F" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="FINC" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="FLE2" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="FLE7" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="FLIZ" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="FRYB" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="FW44" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="G2T1" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="GAUN" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="GLAD" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="HIND" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="HLC4" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="HLD4" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="I153" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="I15B" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="IFUR" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="JARO" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="KELD" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="KITH" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="KR21" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="KR31" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="KR34" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="LACO" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="LCB" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="LCR" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="LION" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="LOCA" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="N3N" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="NI28" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="NPOR" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="NT10" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="PO2" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="PSTM" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="RDH2" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="RW22" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="SE5A" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="SE5R" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="SHRA" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="SP6E" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="SPUP" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="ST3" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="ST4" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="ST6" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="ST75" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="STRI" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="TMOT" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="TUTR" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="TVL4" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="TVLB" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="UU12" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="VIMA" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WAC9" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACA" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACC" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACD" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACE" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACF" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACG" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACM" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACN" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACO" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<ModelMatchRule TypeCode="WACT" ModelName="SV4ZZZ//SV4ZZZ2//SV4ZZZ3//SV4ZZZ4//SV4ZZZ5//SV4ZZZ6//SV4ZZZ7" />
+<!-- Aerobatic and small sport biplanes, as the Pitts S-1 -->
+<ModelMatchRule TypeCode="ACR2" ModelName="PTS1" />
+<ModelMatchRule TypeCode="ACRO" ModelName="PTS1" />
+<ModelMatchRule TypeCode="BIPL" ModelName="PTS1" />
+<ModelMatchRule TypeCode="BLKS" ModelName="PTS1" />
+<ModelMatchRule TypeCode="BOLT" ModelName="PTS1" />
+<ModelMatchRule TypeCode="BU33" ModelName="PTS1" />
+<ModelMatchRule TypeCode="CULP" ModelName="PTS1" />
+<ModelMatchRule TypeCode="D201" ModelName="PTS1" />
+<ModelMatchRule TypeCode="DSA1" ModelName="PTS1" />
+<ModelMatchRule TypeCode="DUR5" ModelName="PTS1" />
+<ModelMatchRule TypeCode="EAEA" ModelName="PTS1" />
+<ModelMatchRule TypeCode="EAGL" ModelName="PTS1" />
+<ModelMatchRule TypeCode="FB1B" ModelName="PTS1" />
+<ModelMatchRule TypeCode="FIBO" ModelName="PTS1" />
+<ModelMatchRule TypeCode="FK12" ModelName="PTS1" />
+<ModelMatchRule TypeCode="HL2" ModelName="PTS1" />
+<ModelMatchRule TypeCode="JUN1" ModelName="PTS1" />
+<ModelMatchRule TypeCode="KNTW" ModelName="PTS1" />
+<ModelMatchRule TypeCode="MA5" ModelName="PTS1" />
+<ModelMatchRule TypeCode="MOSP" ModelName="PTS1" />
+<ModelMatchRule TypeCode="P60" ModelName="PTS1" />
+<ModelMatchRule TypeCode="PTMS" ModelName="PTS1" />
+<ModelMatchRule TypeCode="PTS2" ModelName="PTS1" />
+<ModelMatchRule TypeCode="PTSS" ModelName="PTS1" />
+<ModelMatchRule TypeCode="RENE" ModelName="PTS1" />
+<ModelMatchRule TypeCode="RW26" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SA10" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SA30" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SA70" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SA75" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SCAM" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SDUS" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SKYO" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SNS2" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SNS7" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SNS9" ModelName="PTS1" />
+<ModelMatchRule TypeCode="SRAS" ModelName="PTS1" />
+<ModelMatchRule TypeCode="TOOT" ModelName="PTS1" />
+<ModelMatchRule TypeCode="UL10" ModelName="PTS1" />
+<ModelMatchRule TypeCode="UL20" ModelName="PTS1" />
+<ModelMatchRule TypeCode="W11" ModelName="PTS1" />
+<ModelMatchRule TypeCode="WICH" ModelName="PTS1" />
+<ModelMatchRule TypeCode="WW1" ModelName="PTS1" />
+<!-- Low wing, fixed gear, four seats, as the Piper PA-28 -->
+<ModelMatchRule TypeCode="AC5A" ModelName="P28A" />
+<ModelMatchRule TypeCode="ACSR" ModelName="P28A" />
+<ModelMatchRule TypeCode="BE19" ModelName="P28A" />
+<ModelMatchRule TypeCode="BE23" ModelName="P28A" />
+<ModelMatchRule TypeCode="CE43" ModelName="P28A" />
+<ModelMatchRule TypeCode="F13" ModelName="P28A" />
+<ModelMatchRule TypeCode="GY10" ModelName="P28A" />
+<ModelMatchRule TypeCode="I103" ModelName="P28A" />
+<ModelMatchRule TypeCode="M212" ModelName="P28A" />
+<ModelMatchRule TypeCode="P28B" ModelName="P28A" />
+<ModelMatchRule TypeCode="PA32" ModelName="P28A" />
+<ModelMatchRule TypeCode="RALL" ModelName="P28A" />
+<ModelMatchRule TypeCode="RS18" ModelName="P28A" />
+<ModelMatchRule TypeCode="S223" ModelName="P28A" />
+<ModelMatchRule TypeCode="SUBA" ModelName="P28A" />
+<ModelMatchRule TypeCode="TAMP" ModelName="P28A" />
+<ModelMatchRule TypeCode="TOBA" ModelName="P28A" />
+<ModelMatchRule TypeCode="WA41" ModelName="P28A" />
+<ModelMatchRule TypeCode="WA50" ModelName="P28A" />
+<ModelMatchRule TypeCode="WA80" ModelName="P28A" />
+<ModelMatchRule TypeCode="Z43" ModelName="P28A" />
+<!-- Low wing, retractable gear, as the Piper Arrow -->
+<ModelMatchRule TypeCode="AC11" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="BE24" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="GY80" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="IR23" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="P28S" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="P28T" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="P28U" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="P32R" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="P32T" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="RUBI" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="ST10" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="T250" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="TB20" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="TB21" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="VUT1" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="WA40" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="WA42" ModelName="P28RZZZ" />
+<ModelMatchRule TypeCode="Y18T" ModelName="P28RZZZ" />
+<!-- Older and faster retractable singles, as the Piper Comanche -->
+<ModelMatchRule TypeCode="B14A" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="B14B" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="B14C" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="BL17" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="L40" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="M200" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="M20P" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="M20T" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="MC45" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="ME08" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="MITE" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="N110" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="N120" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="R185" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="RAV3" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="RAV5" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="RD03" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="SB91" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="SOKL" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="SP20" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="SP7" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<ModelMatchRule TypeCode="TB05" ModelName="PA24//PA24ZZZ2//PA24ZZZ3" />
+<!-- V-tail and early Bonanza relatives, as the Beech Bonanza 35 -->
+<ModelMatchRule TypeCode="NAVI" ModelName="BE35" />
+<ModelMatchRule TypeCode="RANG" ModelName="BE35" />
+<!-- Six-seat retractable singles, as the Beech Bonanza 36 -->
+<ModelMatchRule TypeCode="B36T" ModelName="BE36" />
+<ModelMatchRule TypeCode="BE33" ModelName="BE36" />
+<ModelMatchRule TypeCode="BL19" ModelName="BE36" />
+<ModelMatchRule TypeCode="BT36" ModelName="BE36" />
+<ModelMatchRule TypeCode="MEL2" ModelName="BE36" />
+<ModelMatchRule TypeCode="U22" ModelName="BE36" />
+<ModelMatchRule TypeCode="WINE" ModelName="BE36" />
+<!-- Modern composite singles, as the Cirrus SR22 -->
+<ModelMatchRule TypeCode="A210" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="AG10" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="C240" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="COL3" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="COL4" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="DA40" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="DA50" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="DV20" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="EF2" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="EXPR" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="FJR3" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="FOXT" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="H40" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="HANS" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="I23" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="KIS4" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="LESP" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="LNCE" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="MAKO" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="NARN" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="NM5" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="NMCU" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="PIPA" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="R90F" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="R90R" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="RV10" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="RV14" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="S160" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="S22T" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="SLG4" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="SR20" ModelName="SR22ZZZ" />
+<ModelMatchRule TypeCode="XL2" ModelName="SR22ZZZ" />
+<!-- Pressurised piston singles, as the Piper Malibu -->
+<ModelMatchRule TypeCode="EVOP" ModelName="PA46" />
+<ModelMatchRule TypeCode="M22" ModelName="PA46" />
+<!-- Robin and Jodel aircraft with their cranked wing, as the Robin DR400 -->
+<ModelMatchRule TypeCode="ATL" ModelName="DR40" />
+<ModelMatchRule TypeCode="D11" ModelName="DR40" />
+<ModelMatchRule TypeCode="D140" ModelName="DR40" />
+<ModelMatchRule TypeCode="D150" ModelName="DR40" />
+<ModelMatchRule TypeCode="D18" ModelName="DR40" />
+<ModelMatchRule TypeCode="D250" ModelName="DR40" />
+<ModelMatchRule TypeCode="D253" ModelName="DR40" />
+<ModelMatchRule TypeCode="DR10" ModelName="DR40" />
+<ModelMatchRule TypeCode="DR22" ModelName="DR40" />
+<ModelMatchRule TypeCode="DR30" ModelName="DR40" />
+<ModelMatchRule TypeCode="HR10" ModelName="DR40" />
+<ModelMatchRule TypeCode="PKAN" ModelName="DR40" />
+<ModelMatchRule TypeCode="R100" ModelName="DR40" />
+<!-- Small low-wing aircraft with a bubble canopy, as the Grumman American AA-5 -->
+<ModelMatchRule TypeCode="A122" ModelName="AA5" />
+<ModelMatchRule TypeCode="AA1" ModelName="AA5" />
+<ModelMatchRule TypeCode="AAT3" ModelName="AA5" />
+<ModelMatchRule TypeCode="AAT4" ModelName="AA5" />
+<ModelMatchRule TypeCode="ALTO" ModelName="AA5" />
+<ModelMatchRule TypeCode="AS02" ModelName="AA5" />
+<ModelMatchRule TypeCode="ASTO" ModelName="AA5" />
+<ModelMatchRule TypeCode="B209" ModelName="AA5" />
+<ModelMatchRule TypeCode="BD17" ModelName="AA5" />
+<ModelMatchRule TypeCode="BE77" ModelName="AA5" />
+<ModelMatchRule TypeCode="BR60" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH10" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH15" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH18" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH20" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH25" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH2T" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH30" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH50" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH60" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH64" ModelName="AA5" />
+<ModelMatchRule TypeCode="CH65" ModelName="AA5" />
+<ModelMatchRule TypeCode="CX5" ModelName="AA5" />
+<ModelMatchRule TypeCode="DA2" ModelName="AA5" />
+<ModelMatchRule TypeCode="DA5" ModelName="AA5" />
+<ModelMatchRule TypeCode="DIES" ModelName="AA5" />
+<ModelMatchRule TypeCode="ERCO" ModelName="AA5" />
+<ModelMatchRule TypeCode="EV97" ModelName="AA5" />
+<ModelMatchRule TypeCode="EVSS" ModelName="AA5" />
+<ModelMatchRule TypeCode="FANL" ModelName="AA5" />
+<ModelMatchRule TypeCode="FEST" ModelName="AA5" />
+<ModelMatchRule TypeCode="GOLF" ModelName="AA5" />
+<ModelMatchRule TypeCode="HR20" ModelName="AA5" />
+<ModelMatchRule TypeCode="IR46" ModelName="AA5" />
+<ModelMatchRule TypeCode="LS2" ModelName="AA5" />
+<ModelMatchRule TypeCode="M10" ModelName="AA5" />
+<ModelMatchRule TypeCode="M106" ModelName="AA5" />
+<ModelMatchRule TypeCode="MCOU" ModelName="AA5" />
+<ModelMatchRule TypeCode="MD3" ModelName="AA5" />
+<ModelMatchRule TypeCode="MOR2" ModelName="AA5" />
+<ModelMatchRule TypeCode="OM1" ModelName="AA5" />
+<ModelMatchRule TypeCode="ONEX" ModelName="AA5" />
+<ModelMatchRule TypeCode="P220" ModelName="AA5" />
+<ModelMatchRule TypeCode="P230" ModelName="AA5" />
+<ModelMatchRule TypeCode="P70" ModelName="AA5" />
+<ModelMatchRule TypeCode="P80" ModelName="AA5" />
+<ModelMatchRule TypeCode="PA38" ModelName="AA5" />
+<ModelMatchRule TypeCode="PGK1" ModelName="AA5" />
+<ModelMatchRule TypeCode="PL1" ModelName="AA5" />
+<ModelMatchRule TypeCode="PL2" ModelName="AA5" />
+<ModelMatchRule TypeCode="PL4" ModelName="AA5" />
+<ModelMatchRule TypeCode="PT70" ModelName="AA5" />
+<ModelMatchRule TypeCode="PT80" ModelName="AA5" />
+<ModelMatchRule TypeCode="PUP" ModelName="AA5" />
+<ModelMatchRule TypeCode="PZ12" ModelName="AA5" />
+<ModelMatchRule TypeCode="R200" ModelName="AA5" />
+<ModelMatchRule TypeCode="R300" ModelName="AA5" />
+<ModelMatchRule TypeCode="RF47" ModelName="AA5" />
+<ModelMatchRule TypeCode="RV12" ModelName="AA5" />
+<ModelMatchRule TypeCode="RV9" ModelName="AA5" />
+<ModelMatchRule TypeCode="RW3" ModelName="AA5" />
+<ModelMatchRule TypeCode="S21" ModelName="AA5" />
+<ModelMatchRule TypeCode="SABW" ModelName="AA5" />
+<ModelMatchRule TypeCode="SAH1" ModelName="AA5" />
+<ModelMatchRule TypeCode="SD2" ModelName="AA5" />
+<ModelMatchRule TypeCode="SIRA" ModelName="AA5" />
+<ModelMatchRule TypeCode="SONX" ModelName="AA5" />
+<ModelMatchRule TypeCode="SPRT" ModelName="AA5" />
+<ModelMatchRule TypeCode="STRM" ModelName="AA5" />
+<ModelMatchRule TypeCode="SWAT" ModelName="AA5" />
+<ModelMatchRule TypeCode="T211" ModelName="AA5" />
+<ModelMatchRule TypeCode="TOUR" ModelName="AA5" />
+<ModelMatchRule TypeCode="TTWO" ModelName="AA5" />
+<ModelMatchRule TypeCode="UT75" ModelName="AA5" />
+<ModelMatchRule TypeCode="VTRA" ModelName="AA5" />
+<ModelMatchRule TypeCode="WAIX" ModelName="AA5" />
+<ModelMatchRule TypeCode="Z42" ModelName="AA5" />
+<!-- Sleek low-wing ultralights and kit aircraft, as the JMB VL-3 -->
+<ModelMatchRule TypeCode="ALIG" ModelName="VL3" />
+<ModelMatchRule TypeCode="APM2" ModelName="VL3" />
+<ModelMatchRule TypeCode="APM3" ModelName="VL3" />
+<ModelMatchRule TypeCode="APM4" ModelName="VL3" />
+<ModelMatchRule TypeCode="ASO4" ModelName="VL3" />
+<ModelMatchRule TypeCode="ASO5" ModelName="VL3" />
+<ModelMatchRule TypeCode="ASOX" ModelName="VL3" />
+<ModelMatchRule TypeCode="AURA" ModelName="VL3" />
+<ModelMatchRule TypeCode="B23E" ModelName="VL3" />
+<ModelMatchRule TypeCode="BLBU" ModelName="VL3" />
+<ModelMatchRule TypeCode="BR23" ModelName="VL3" />
+<ModelMatchRule TypeCode="BR8" ModelName="VL3" />
+<ModelMatchRule TypeCode="BREZ" ModelName="VL3" />
+<ModelMatchRule TypeCode="BW60" ModelName="VL3" />
+<ModelMatchRule TypeCode="BW6T" ModelName="VL3" />
+<ModelMatchRule TypeCode="BX2" ModelName="VL3" />
+<ModelMatchRule TypeCode="CELR" ModelName="VL3" />
+<ModelMatchRule TypeCode="CORO" ModelName="VL3" />
+<ModelMatchRule TypeCode="CRUZ" ModelName="VL3" />
+<ModelMatchRule TypeCode="CUDA" ModelName="VL3" />
+<ModelMatchRule TypeCode="DAL4" ModelName="VL3" />
+<ModelMatchRule TypeCode="DAL5" ModelName="VL3" />
+<ModelMatchRule TypeCode="DV1" ModelName="VL3" />
+<ModelMatchRule TypeCode="DV2" ModelName="VL3" />
+<ModelMatchRule TypeCode="EAGX" ModelName="VL3" />
+<ModelMatchRule TypeCode="EFUS" ModelName="VL3" />
+<ModelMatchRule TypeCode="ELSP" ModelName="VL3" />
+<ModelMatchRule TypeCode="EUPA" ModelName="VL3" />
+<ModelMatchRule TypeCode="F30" ModelName="VL3" />
+<ModelMatchRule TypeCode="FA01" ModelName="VL3" />
+<ModelMatchRule TypeCode="FA02" ModelName="VL3" />
+<ModelMatchRule TypeCode="FA04" ModelName="VL3" />
+<ModelMatchRule TypeCode="FAET" ModelName="VL3" />
+<ModelMatchRule TypeCode="FK14" ModelName="VL3" />
+<ModelMatchRule TypeCode="FM25" ModelName="VL3" />
+<ModelMatchRule TypeCode="FUSI" ModelName="VL3" />
+<ModelMatchRule TypeCode="GABR" ModelName="VL3" />
+<ModelMatchRule TypeCode="GLAS" ModelName="VL3" />
+<ModelMatchRule TypeCode="GP1" ModelName="VL3" />
+<ModelMatchRule TypeCode="GP4" ModelName="VL3" />
+<ModelMatchRule TypeCode="H207" ModelName="VL3" />
+<ModelMatchRule TypeCode="IMPU" ModelName="VL3" />
+<ModelMatchRule TypeCode="J400" ModelName="VL3" />
+<ModelMatchRule TypeCode="J40E" ModelName="VL3" />
+<ModelMatchRule TypeCode="J600" ModelName="VL3" />
+<ModelMatchRule TypeCode="KIS2" ModelName="VL3" />
+<ModelMatchRule TypeCode="KL10" ModelName="VL3" />
+<ModelMatchRule TypeCode="KP2" ModelName="VL3" />
+<ModelMatchRule TypeCode="KP5" ModelName="VL3" />
+<ModelMatchRule TypeCode="KR1" ModelName="VL3" />
+<ModelMatchRule TypeCode="KR2" ModelName="VL3" />
+<ModelMatchRule TypeCode="LBUG" ModelName="VL3" />
+<ModelMatchRule TypeCode="LEG2" ModelName="VL3" />
+<ModelMatchRule TypeCode="LN27" ModelName="VL3" />
+<ModelMatchRule TypeCode="LNC2" ModelName="VL3" />
+<ModelMatchRule TypeCode="LNC4" ModelName="VL3" />
+<ModelMatchRule TypeCode="LXR" ModelName="VL3" />
+<ModelMatchRule TypeCode="MCR1" ModelName="VL3" />
+<ModelMatchRule TypeCode="MCR4" ModelName="VL3" />
+<ModelMatchRule TypeCode="MCRR" ModelName="VL3" />
+<ModelMatchRule TypeCode="NG4" ModelName="VL3" />
+<ModelMatchRule TypeCode="NG5" ModelName="VL3" />
+<ModelMatchRule TypeCode="ONE" ModelName="VL3" />
+<ModelMatchRule TypeCode="PNR2" ModelName="VL3" />
+<ModelMatchRule TypeCode="PNR3" ModelName="VL3" />
+<ModelMatchRule TypeCode="PNR4" ModelName="VL3" />
+<ModelMatchRule TypeCode="PRIM" ModelName="VL3" />
+<ModelMatchRule TypeCode="PULS" ModelName="VL3" />
+<ModelMatchRule TypeCode="PURS" ModelName="VL3" />
+<ModelMatchRule TypeCode="QUAS" ModelName="VL3" />
+<ModelMatchRule TypeCode="RISN" ModelName="VL3" />
+<ModelMatchRule TypeCode="SAFF" ModelName="VL3" />
+<ModelMatchRule TypeCode="SD4" ModelName="VL3" />
+<ModelMatchRule TypeCode="SHEK" ModelName="VL3" />
+<ModelMatchRule TypeCode="SHRK" ModelName="VL3" />
+<ModelMatchRule TypeCode="SIDE" ModelName="VL3" />
+<ModelMatchRule TypeCode="SILH" ModelName="VL3" />
+<ModelMatchRule TypeCode="SL1" ModelName="VL3" />
+<ModelMatchRule TypeCode="SLG2" ModelName="VL3" />
+<ModelMatchRule TypeCode="SORA" ModelName="VL3" />
+<ModelMatchRule TypeCode="SPIR" ModelName="VL3" />
+<ModelMatchRule TypeCode="SPKR" ModelName="VL3" />
+<ModelMatchRule TypeCode="STIL" ModelName="VL3" />
+<ModelMatchRule TypeCode="STRE" ModelName="VL3" />
+<ModelMatchRule TypeCode="SX30" ModelName="VL3" />
+<ModelMatchRule TypeCode="TARR" ModelName="VL3" />
+<ModelMatchRule TypeCode="TC2" ModelName="VL3" />
+<ModelMatchRule TypeCode="TEXA" ModelName="VL3" />
+<ModelMatchRule TypeCode="TL20" ModelName="VL3" />
+<ModelMatchRule TypeCode="TOXO" ModelName="VL3" />
+<ModelMatchRule TypeCode="TWST" ModelName="VL3" />
+<ModelMatchRule TypeCode="UF10" ModelName="VL3" />
+<ModelMatchRule TypeCode="UL2F" ModelName="VL3" />
+<ModelMatchRule TypeCode="UL39" ModelName="VL3" />
+<ModelMatchRule TypeCode="VG3T" ModelName="VL3" />
+<ModelMatchRule TypeCode="VL3T" ModelName="VL3" />
+<ModelMatchRule TypeCode="VM1" ModelName="VL3" />
+<ModelMatchRule TypeCode="VTUR" ModelName="VL3" />
+<ModelMatchRule TypeCode="WHIL" ModelName="VL3" />
+<ModelMatchRule TypeCode="WT10" ModelName="VL3" />
+<ModelMatchRule TypeCode="WT9" ModelName="VL3" />
+<ModelMatchRule TypeCode="ZEPH" ModelName="VL3" />
+<!-- Low wing with a tail wheel: homebuilt aircraft and classic trainers, as the CAP 10 -->
+<ModelMatchRule TypeCode="AG02" ModelName="CP10" />
+<ModelMatchRule TypeCode="AT2P" ModelName="CP10" />
+<ModelMatchRule TypeCode="BBAT" ModelName="CP10" />
+<ModelMatchRule TypeCode="BETA" ModelName="CP10" />
+<ModelMatchRule TypeCode="BILO" ModelName="CP10" />
+<ModelMatchRule TypeCode="BU81" ModelName="CP10" />
+<ModelMatchRule TypeCode="C188" ModelName="CP10" />
+<ModelMatchRule TypeCode="CA61" ModelName="CP10" />
+<ModelMatchRule TypeCode="CA65" ModelName="CP10" />
+<ModelMatchRule TypeCode="CDW1" ModelName="CP10" />
+<ModelMatchRule TypeCode="CHIP" ModelName="CP10" />
+<ModelMatchRule TypeCode="CJ1" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP13" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP20" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP21" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP30" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP32" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP60" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP75" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP80" ModelName="CP10" />
+<ModelMatchRule TypeCode="CP90" ModelName="CP10" />
+<ModelMatchRule TypeCode="CR10" ModelName="CP10" />
+<ModelMatchRule TypeCode="CUCA" ModelName="CP10" />
+<ModelMatchRule TypeCode="CULV" ModelName="CP10" />
+<ModelMatchRule TypeCode="D31" ModelName="CP10" />
+<ModelMatchRule TypeCode="D5TU" ModelName="CP10" />
+<ModelMatchRule TypeCode="D6CR" ModelName="CP10" />
+<ModelMatchRule TypeCode="DAL1" ModelName="CP10" />
+<ModelMatchRule TypeCode="DH94" ModelName="CP10" />
+<ModelMatchRule TypeCode="DHC1" ModelName="CP10" />
+<ModelMatchRule TypeCode="DRTG" ModelName="CP10" />
+<ModelMatchRule TypeCode="DSK" ModelName="CP10" />
+<ModelMatchRule TypeCode="FA62" ModelName="CP10" />
+<ModelMatchRule TypeCode="FALM" ModelName="CP10" />
+<ModelMatchRule TypeCode="FB1A" ModelName="CP10" />
+<ModelMatchRule TypeCode="FL3" ModelName="CP10" />
+<ModelMatchRule TypeCode="FL53" ModelName="CP10" />
+<ModelMatchRule TypeCode="FL54" ModelName="CP10" />
+<ModelMatchRule TypeCode="FL55" ModelName="CP10" />
+<ModelMatchRule TypeCode="FOOF" ModelName="CP10" />
+<ModelMatchRule TypeCode="FORT" ModelName="CP10" />
+<ModelMatchRule TypeCode="GC1" ModelName="CP10" />
+<ModelMatchRule TypeCode="GY20" ModelName="CP10" />
+<ModelMatchRule TypeCode="GY30" ModelName="CP10" />
+<ModelMatchRule TypeCode="HN70" ModelName="CP10" />
+<ModelMatchRule TypeCode="HROC" ModelName="CP10" />
+<ModelMatchRule TypeCode="HT2" ModelName="CP10" />
+<ModelMatchRule TypeCode="HUML" ModelName="CP10" />
+<ModelMatchRule TypeCode="I115" ModelName="CP10" />
+<ModelMatchRule TypeCode="I11B" ModelName="CP10" />
+<ModelMatchRule TypeCode="JB15" ModelName="CP10" />
+<ModelMatchRule TypeCode="JN76" ModelName="CP10" />
+<ModelMatchRule TypeCode="JPM1" ModelName="CP10" />
+<ModelMatchRule TypeCode="JT2" ModelName="CP10" />
+<ModelMatchRule TypeCode="KITI" ModelName="CP10" />
+<ModelMatchRule TypeCode="KL07" ModelName="CP10" />
+<ModelMatchRule TypeCode="KL25" ModelName="CP10" />
+<ModelMatchRule TypeCode="KL35" ModelName="CP10" />
+<ModelMatchRule TypeCode="KZ2" ModelName="CP10" />
+<ModelMatchRule TypeCode="KZ8" ModelName="CP10" />
+<ModelMatchRule TypeCode="LM5" ModelName="CP10" />
+<ModelMatchRule TypeCode="LM7" ModelName="CP10" />
+<ModelMatchRule TypeCode="LOVE" ModelName="CP10" />
+<ModelMatchRule TypeCode="LUL5" ModelName="CP10" />
+<ModelMatchRule TypeCode="M2HK" ModelName="CP10" />
+<ModelMatchRule TypeCode="MAGI" ModelName="CP10" />
+<ModelMatchRule TypeCode="MESS" ModelName="CP10" />
+<ModelMatchRule TypeCode="MGUL" ModelName="CP10" />
+<ModelMatchRule TypeCode="MIMU" ModelName="CP10" />
+<ModelMatchRule TypeCode="MJ2" ModelName="CP10" />
+<ModelMatchRule TypeCode="MJ4" ModelName="CP10" />
+<ModelMatchRule TypeCode="MJ5" ModelName="CP10" />
+<ModelMatchRule TypeCode="MJ51" ModelName="CP10" />
+<ModelMatchRule TypeCode="MJ53" ModelName="CP10" />
+<ModelMatchRule TypeCode="MONA" ModelName="CP10" />
+<ModelMatchRule TypeCode="MP20" ModelName="CP10" />
+<ModelMatchRule TypeCode="MUS2" ModelName="CP10" />
+<ModelMatchRule TypeCode="MY12" ModelName="CP10" />
+<ModelMatchRule TypeCode="N320" ModelName="CP10" />
+<ModelMatchRule TypeCode="NIPR" ModelName="CP10" />
+<ModelMatchRule TypeCode="P148" ModelName="CP10" />
+<ModelMatchRule TypeCode="P19" ModelName="CP10" />
+<ModelMatchRule TypeCode="P25B" ModelName="CP10" />
+<ModelMatchRule TypeCode="P50" ModelName="CP10" />
+<ModelMatchRule TypeCode="PA25" ModelName="CP10" />
+<ModelMatchRule TypeCode="PA36" ModelName="CP10" />
+<ModelMatchRule TypeCode="PK11" ModelName="CP10" />
+<ModelMatchRule TypeCode="PK15" ModelName="CP10" />
+<ModelMatchRule TypeCode="PK21" ModelName="CP10" />
+<ModelMatchRule TypeCode="PK23" ModelName="CP10" />
+<ModelMatchRule TypeCode="PPRO" ModelName="CP10" />
+<ModelMatchRule TypeCode="PREN" ModelName="CP10" />
+<ModelMatchRule TypeCode="PROC" ModelName="CP10" />
+<ModelMatchRule TypeCode="PT22" ModelName="CP10" />
+<ModelMatchRule TypeCode="PZ02" ModelName="CP10" />
+<ModelMatchRule TypeCode="R109" ModelName="CP10" />
+<ModelMatchRule TypeCode="RD20" ModelName="CP10" />
+<ModelMatchRule TypeCode="RV3" ModelName="CP10" />
+<ModelMatchRule TypeCode="RV4" ModelName="CP10" />
+<ModelMatchRule TypeCode="RV4T" ModelName="CP10" />
+<ModelMatchRule TypeCode="RV6" ModelName="CP10" />
+<ModelMatchRule TypeCode="RV7" ModelName="CP10" />
+<ModelMatchRule TypeCode="RV8" ModelName="CP10" />
+<ModelMatchRule TypeCode="RYST" ModelName="CP10" />
+<ModelMatchRule TypeCode="S11" ModelName="CP10" />
+<ModelMatchRule TypeCode="S900" ModelName="CP10" />
+<ModelMatchRule TypeCode="SA02" ModelName="CP10" />
+<ModelMatchRule TypeCode="SA03" ModelName="CP10" />
+<ModelMatchRule TypeCode="SA04" ModelName="CP10" />
+<ModelMatchRule TypeCode="SA05" ModelName="CP10" />
+<ModelMatchRule TypeCode="SA11" ModelName="CP10" />
+<ModelMatchRule TypeCode="SA3" ModelName="CP10" />
+<ModelMatchRule TypeCode="SAM" ModelName="CP10" />
+<ModelMatchRule TypeCode="SAPH" ModelName="CP10" />
+<ModelMatchRule TypeCode="SHOP" ModelName="CP10" />
+<ModelMatchRule TypeCode="SPA2" ModelName="CP10" />
+<ModelMatchRule TypeCode="SRAI" ModelName="CP10" />
+<ModelMatchRule TypeCode="SWAK" ModelName="CP10" />
+<ModelMatchRule TypeCode="T18" ModelName="CP10" />
+<ModelMatchRule TypeCode="T40" ModelName="CP10" />
+<ModelMatchRule TypeCode="TIJU" ModelName="CP10" />
+<ModelMatchRule TypeCode="TIPB" ModelName="CP10" />
+<ModelMatchRule TypeCode="TRF1" ModelName="CP10" />
+<ModelMatchRule TypeCode="VGUL" ModelName="CP10" />
+<ModelMatchRule TypeCode="VP2" ModelName="CP10" />
+<ModelMatchRule TypeCode="VWIT" ModelName="CP10" />
+<ModelMatchRule TypeCode="WH1" ModelName="CP10" />
+<ModelMatchRule TypeCode="WHIT" ModelName="CP10" />
+<ModelMatchRule TypeCode="YC12" ModelName="CP10" />
+<ModelMatchRule TypeCode="Z22" ModelName="CP10" />
+<ModelMatchRule TypeCode="Z26" ModelName="CP10" />
+<!-- Aerobatic monoplanes and racers, as the Extra 300 -->
+<ModelMatchRule TypeCode="A900" ModelName="E300" />
+<ModelMatchRule TypeCode="AKRO" ModelName="E300" />
+<ModelMatchRule TypeCode="ATAC" ModelName="E300" />
+<ModelMatchRule TypeCode="ATIS" ModelName="E300" />
+<ModelMatchRule TypeCode="C309" ModelName="E300" />
+<ModelMatchRule TypeCode="C311" ModelName="E300" />
+<ModelMatchRule TypeCode="CA41" ModelName="E300" />
+<ModelMatchRule TypeCode="CASS" ModelName="E300" />
+<ModelMatchRule TypeCode="CP22" ModelName="E300" />
+<ModelMatchRule TypeCode="CP23" ModelName="E300" />
+<ModelMatchRule TypeCode="E200" ModelName="E300" />
+<ModelMatchRule TypeCode="E230" ModelName="E300" />
+<ModelMatchRule TypeCode="EDGE" ModelName="E300" />
+<ModelMatchRule TypeCode="EDGT" ModelName="E300" />
+<ModelMatchRule TypeCode="EXNG" ModelName="E300" />
+<ModelMatchRule TypeCode="G200" ModelName="E300" />
+<ModelMatchRule TypeCode="G202" ModelName="E300" />
+<ModelMatchRule TypeCode="GB1" ModelName="E300" />
+<ModelMatchRule TypeCode="HI27" ModelName="E300" />
+<ModelMatchRule TypeCode="I3" ModelName="E300" />
+<ModelMatchRule TypeCode="INTG" ModelName="E300" />
+<ModelMatchRule TypeCode="LAKR" ModelName="E300" />
+<ModelMatchRule TypeCode="MX2" ModelName="E300" />
+<ModelMatchRule TypeCode="MXS" ModelName="E300" />
+<ModelMatchRule TypeCode="NXT" ModelName="E300" />
+<ModelMatchRule TypeCode="RODS" ModelName="E300" />
+<ModelMatchRule TypeCode="SACR" ModelName="E300" />
+<ModelMatchRule TypeCode="SCRO" ModelName="E300" />
+<ModelMatchRule TypeCode="SHOE" ModelName="E300" />
+<ModelMatchRule TypeCode="SLK3" ModelName="E300" />
+<ModelMatchRule TypeCode="SLK5" ModelName="E300" />
+<ModelMatchRule TypeCode="SNOS" ModelName="E300" />
+<ModelMatchRule TypeCode="SP55" ModelName="E300" />
+<ModelMatchRule TypeCode="SP91" ModelName="E300" />
+<ModelMatchRule TypeCode="SP95" ModelName="E300" />
+<ModelMatchRule TypeCode="ST30" ModelName="E300" />
+<ModelMatchRule TypeCode="ST60" ModelName="E300" />
+<ModelMatchRule TypeCode="STFF" ModelName="E300" />
+<ModelMatchRule TypeCode="SU26" ModelName="E300" />
+<ModelMatchRule TypeCode="SU29" ModelName="E300" />
+<ModelMatchRule TypeCode="SU31" ModelName="E300" />
+<ModelMatchRule TypeCode="T30" ModelName="E300" />
+<ModelMatchRule TypeCode="TR20" ModelName="E300" />
+<ModelMatchRule TypeCode="V221" ModelName="E300" />
+<ModelMatchRule TypeCode="V252" ModelName="E300" />
+<ModelMatchRule TypeCode="V322" ModelName="E300" />
+<ModelMatchRule TypeCode="V351" ModelName="E300" />
+<ModelMatchRule TypeCode="V452" ModelName="E300" />
+<ModelMatchRule TypeCode="VSON" ModelName="E300" />
+<ModelMatchRule TypeCode="XA41" ModelName="E300" />
+<ModelMatchRule TypeCode="XA42" ModelName="E300" />
+<ModelMatchRule TypeCode="YK54" ModelName="E300" />
+<ModelMatchRule TypeCode="YK55" ModelName="E300" />
+<ModelMatchRule TypeCode="Z50" ModelName="E300" />
+<!-- Retractable piston trainers, as the SIAI-Marchetti SF.260 -->
+<ModelMatchRule TypeCode="BARC" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="CJ6" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="EURT" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="F8L" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="G120" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="G46" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="KM2" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="KRAG" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="LAST" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="LEGD" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="LP1" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="M26" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="MS73" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="NIBB" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="P149" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="PICO" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="PILL" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="PINO" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="PP2" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="PP3" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="RARO" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="ROND" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="S522" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="T34P" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="T35" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="TB30" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="TS8" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="YK18" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="YK50" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="YK52" ModelName="F260ZZZ" />
+<ModelMatchRule TypeCode="YK53" ModelName="F260ZZZ" />
+<!-- Fixed-gear military and club trainers, as the Grob 115 -->
+<ModelMatchRule TypeCode="BDOG" ModelName="G115RFR" />
+<ModelMatchRule TypeCode="CT4" ModelName="G115RFR" />
+<ModelMatchRule TypeCode="G115" ModelName="G115RFR" />
+<ModelMatchRule TypeCode="G15T" ModelName="G115RFR" />
+<ModelMatchRule TypeCode="L70" ModelName="G115RFR" />
+<ModelMatchRule TypeCode="RF6" ModelName="G115RFR" />
+<!-- Piston warbirds and their replicas, as the Spitfire -->
+<ModelMatchRule TypeCode="A1" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="BCAT" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="BF19" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="CA19" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="CA25" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="CORS" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="D21" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="EZHV" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="EZKC" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="FE51" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="FFLY" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="FS51" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="FURY" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="FW90" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="G59" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="GR51" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="HAHU" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="HCAT" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="HURI" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="I16" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="ISPT" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="ME09" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ10" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ12" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ1H" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ7" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ77" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ8" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ80" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ9" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="MJ90" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="P39" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="P40" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="P47" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="P51" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="P63" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="PROW" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="S51D" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="SASP" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="SBD" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="SPIT" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="T51" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="T6" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="TBM" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="TFOC" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="TMUS" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="TP40" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="TSPT" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="VALI" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WCAT" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WF4U" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WFOC" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WFUR" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WIRR" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WP40" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WP47" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="WZER" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="YAK3" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="YAK9" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="YALE" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="YK11" ModelName="SPITNAF//SPITFAF" />
+<ModelMatchRule TypeCode="ZERO" ModelName="SPITNAF//SPITFAF" />
+<!-- SIAI-Marchetti S.205 -->
+<ModelMatchRule TypeCode="S05F" ModelName="S05RIAM" />
+<ModelMatchRule TypeCode="S05R" ModelName="S05RIAM" />
+<!-- SIAI-Marchetti S.208 -->
+<ModelMatchRule TypeCode="S208" ModelName="S208IAM" />
+<!-- Canards, tandem wings, deltas and other pushers, as the Long-EZ -->
+<ModelMatchRule TypeCode="A22" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="AD20" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="BD5" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="BD5T" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="BKUT" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="CO50" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="COZJ" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="COZY" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="DEFI" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="DFLY" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="DTA1" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="DTA2" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="ERAC" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="FGT" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="G800" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="ION" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="JCRU" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="JD2" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="LGEZ" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="LH10" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="MIMP" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="MOL1" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="OMLA" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="POLI" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="PUSH" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="QIC2" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="QUIC" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="RJ03" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="S45" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="SAVA" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="SC01" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="SQ2T" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="TSTN" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="VELO" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="VEZE" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="VK3P" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="VK3T" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="VLOT" ModelName="LONGEZ" />
+<ModelMatchRule TypeCode="VVIG" ModelName="LONGEZ" />
+<!-- Twin booms and centre-line twins, as the Cessna Skymaster -->
+<ModelMatchRule TypeCode="A500" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="AG14" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="C336" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="OPCA" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="P337" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="SA38" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="SA8T" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="SKYC" ModelName="C337ZZZ" />
+<ModelMatchRule TypeCode="YK58" ModelName="C337ZZZ" />
+<!-- Motor gliders, as a glider -->
+<ModelMatchRule TypeCode="AS14" ModelName="GLID" />
+<ModelMatchRule TypeCode="AS16" ModelName="GLID" />
+<ModelMatchRule TypeCode="AV68" ModelName="GLID" />
+<ModelMatchRule TypeCode="CHCS" ModelName="GLID" />
+<ModelMatchRule TypeCode="D39" ModelName="GLID" />
+<ModelMatchRule TypeCode="DA36" ModelName="GLID" />
+<ModelMatchRule TypeCode="DIMO" ModelName="GLID" />
+<ModelMatchRule TypeCode="FA03" ModelName="GLID" />
+<ModelMatchRule TypeCode="FS35" ModelName="GLID" />
+<ModelMatchRule TypeCode="G109" ModelName="GLID" />
+<ModelMatchRule TypeCode="GENI" ModelName="GLID" />
+<ModelMatchRule TypeCode="GURI" ModelName="GLID" />
+<ModelMatchRule TypeCode="HB21" ModelName="GLID" />
+<ModelMatchRule TypeCode="HB23" ModelName="GLID" />
+<ModelMatchRule TypeCode="HB3" ModelName="GLID" />
+<ModelMatchRule TypeCode="HU1" ModelName="GLID" />
+<ModelMatchRule TypeCode="HU2" ModelName="GLID" />
+<ModelMatchRule TypeCode="IR28" ModelName="GLID" />
+<ModelMatchRule TypeCode="IS28" ModelName="GLID" />
+<ModelMatchRule TypeCode="JAJ5" ModelName="GLID" />
+<ModelMatchRule TypeCode="JAJ6" ModelName="GLID" />
+<ModelMatchRule TypeCode="KRAH" ModelName="GLID" />
+<ModelMatchRule TypeCode="L13M" ModelName="GLID" />
+<ModelMatchRule TypeCode="L13S" ModelName="GLID" />
+<ModelMatchRule TypeCode="MLER" ModelName="GLID" />
+<ModelMatchRule TypeCode="MONI" ModelName="GLID" />
+<ModelMatchRule TypeCode="MRAI" ModelName="GLID" />
+<ModelMatchRule TypeCode="MU23" ModelName="GLID" />
+<ModelMatchRule TypeCode="O3" ModelName="GLID" />
+<ModelMatchRule TypeCode="PIT4" ModelName="GLID" />
+<ModelMatchRule TypeCode="RF10" ModelName="GLID" />
+<ModelMatchRule TypeCode="RF3" ModelName="GLID" />
+<ModelMatchRule TypeCode="RF4" ModelName="GLID" />
+<ModelMatchRule TypeCode="RF5" ModelName="GLID" />
+<ModelMatchRule TypeCode="RF9" ModelName="GLID" />
+<ModelMatchRule TypeCode="ROSE" ModelName="GLID" />
+<ModelMatchRule TypeCode="S15S" ModelName="GLID" />
+<ModelMatchRule TypeCode="S6" ModelName="GLID" />
+<ModelMatchRule TypeCode="SA37" ModelName="GLID" />
+<ModelMatchRule TypeCode="SF24" ModelName="GLID" />
+<ModelMatchRule TypeCode="SF25" ModelName="GLID" />
+<ModelMatchRule TypeCode="SF28" ModelName="GLID" />
+<ModelMatchRule TypeCode="SF31" ModelName="GLID" />
+<ModelMatchRule TypeCode="SF35" ModelName="GLID" />
+<ModelMatchRule TypeCode="SF36" ModelName="GLID" />
+<ModelMatchRule TypeCode="SG37" ModelName="GLID" />
+<ModelMatchRule TypeCode="SZ45" ModelName="GLID" />
+<ModelMatchRule TypeCode="TFUN" ModelName="GLID" />
+<ModelMatchRule TypeCode="U15" ModelName="GLID" />
+<ModelMatchRule TypeCode="UF13" ModelName="GLID" />
+<ModelMatchRule TypeCode="WDEX" ModelName="GLID" />
+<ModelMatchRule TypeCode="WM2" ModelName="GLID" />
+<ModelMatchRule TypeCode="XNOS" ModelName="GLID" />
+<!-- Open ultralights and trikes, as an ultralight -->
+<ModelMatchRule TypeCode="A890" ModelName="ULAC" />
+<ModelMatchRule TypeCode="ACAM" ModelName="ULAC" />
+<ModelMatchRule TypeCode="ASDR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="BBIR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="BEVR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="BTUB" ModelName="ULAC" />
+<ModelMatchRule TypeCode="CHIN" ModelName="ULAC" />
+<ModelMatchRule TypeCode="DRIF" ModelName="ULAC" />
+<ModelMatchRule TypeCode="EZFL" ModelName="ULAC" />
+<ModelMatchRule TypeCode="EZFT" ModelName="ULAC" />
+<ModelMatchRule TypeCode="FALC" ModelName="ULAC" />
+<ModelMatchRule TypeCode="GSIS" ModelName="ULAC" />
+<ModelMatchRule TypeCode="HM38" ModelName="ULAC" />
+<ModelMatchRule TypeCode="HYPR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="KLBR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="KOLL" ModelName="ULAC" />
+<ModelMatchRule TypeCode="LX32" ModelName="ULAC" />
+<ModelMatchRule TypeCode="LX34" ModelName="ULAC" />
+<ModelMatchRule TypeCode="MX10" ModelName="ULAC" />
+<ModelMatchRule TypeCode="PANT" ModelName="ULAC" />
+<ModelMatchRule TypeCode="PULR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="RAIL" ModelName="ULAC" />
+<ModelMatchRule TypeCode="RLU1" ModelName="ULAC" />
+<ModelMatchRule TypeCode="RS12" ModelName="ULAC" />
+<ModelMatchRule TypeCode="SBOY" ModelName="ULAC" />
+<ModelMatchRule TypeCode="SCTR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="STG2" ModelName="ULAC" />
+<ModelMatchRule TypeCode="STRA" ModelName="ULAC" />
+<ModelMatchRule TypeCode="STST" ModelName="ULAC" />
+<ModelMatchRule TypeCode="TBR3" ModelName="ULAC" />
+<ModelMatchRule TypeCode="TRDO" ModelName="ULAC" />
+<ModelMatchRule TypeCode="WOPU" ModelName="ULAC" />
+<ModelMatchRule TypeCode="XA85" ModelName="ULAC" />
+<ModelMatchRule TypeCode="XAIR" ModelName="ULAC" />
+<ModelMatchRule TypeCode="ZEP2" ModelName="ULAC" />
+<!-- Single-engined amphibians and flying boats, as the ICON A5 -->
+<ModelMatchRule TypeCode="A25" ModelName="A5" />
+<ModelMatchRule TypeCode="ADVN" ModelName="A5" />
+<ModelMatchRule TypeCode="AGSH" ModelName="A5" />
+<ModelMatchRule TypeCode="AKOY" ModelName="A5" />
+<ModelMatchRule TypeCode="AP24" ModelName="A5" />
+<ModelMatchRule TypeCode="AVAM" ModelName="A5" />
+<ModelMatchRule TypeCode="AVTR" ModelName="A5" />
+<ModelMatchRule TypeCode="BORY" ModelName="A5" />
+<ModelMatchRule TypeCode="BUCA" ModelName="A5" />
+<ModelMatchRule TypeCode="CAT1" ModelName="A5" />
+<ModelMatchRule TypeCode="CE15" ModelName="A5" />
+<ModelMatchRule TypeCode="CE23" ModelName="A5" />
+<ModelMatchRule TypeCode="CFRE" ModelName="A5" />
+<ModelMatchRule TypeCode="CGAN" ModelName="A5" />
+<ModelMatchRule TypeCode="COOT" ModelName="A5" />
+<ModelMatchRule TypeCode="CRIO" ModelName="A5" />
+<ModelMatchRule TypeCode="CTLN" ModelName="A5" />
+<ModelMatchRule TypeCode="DNGO" ModelName="A5" />
+<ModelMatchRule TypeCode="FN33" ModelName="A5" />
+<ModelMatchRule TypeCode="FW02" ModelName="A5" />
+<ModelMatchRule TypeCode="FWSB" ModelName="A5" />
+<ModelMatchRule TypeCode="GOOS" ModelName="A5" />
+<ModelMatchRule TypeCode="GP3" ModelName="A5" />
+<ModelMatchRule TypeCode="KFIS" ModelName="A5" />
+<ModelMatchRule TypeCode="LA25" ModelName="A5" />
+<ModelMatchRule TypeCode="LA4" ModelName="A5" />
+<ModelMatchRule TypeCode="LN3" ModelName="A5" />
+<ModelMatchRule TypeCode="MRMD" ModelName="A5" />
+<ModelMatchRule TypeCode="OMSD" ModelName="A5" />
+<ModelMatchRule TypeCode="OR10" ModelName="A5" />
+<ModelMatchRule TypeCode="PETR" ModelName="A5" />
+<ModelMatchRule TypeCode="PONY" ModelName="A5" />
+<ModelMatchRule TypeCode="PVTR" ModelName="A5" />
+<ModelMatchRule TypeCode="R2" ModelName="A5" />
+<ModelMatchRule TypeCode="RC3" ModelName="A5" />
+<ModelMatchRule TypeCode="S12" ModelName="A5" />
+<ModelMatchRule TypeCode="S39" ModelName="A5" />
+<ModelMatchRule TypeCode="SA20" ModelName="A5" />
+<ModelMatchRule TypeCode="SEAT" ModelName="A5" />
+<ModelMatchRule TypeCode="SEAW" ModelName="A5" />
+<ModelMatchRule TypeCode="SHEA" ModelName="A5" />
+<ModelMatchRule TypeCode="SKIF" ModelName="A5" />
+<ModelMatchRule TypeCode="SKIM" ModelName="A5" />
+<ModelMatchRule TypeCode="SMAX" ModelName="A5" />
+<ModelMatchRule TypeCode="SRAY" ModelName="A5" />
+<ModelMatchRule TypeCode="SREY" ModelName="A5" />
+<ModelMatchRule TypeCode="SSTM" ModelName="A5" />
+<ModelMatchRule TypeCode="TA16" ModelName="A5" />
+<ModelMatchRule TypeCode="TEAL" ModelName="A5" />
+<ModelMatchRule TypeCode="VJ22" ModelName="A5" />
+<ModelMatchRule TypeCode="WUSH" ModelName="A5" />
+<!-- Twin-engined amphibians and flying boats, as the Goose -->
+<ModelMatchRule TypeCode="A251" ModelName="G21T" />
+<ModelMatchRule TypeCode="B103" ModelName="G21T" />
+<ModelMatchRule TypeCode="CD2" ModelName="G21T" />
+<ModelMatchRule TypeCode="CE22" ModelName="G21T" />
+<ModelMatchRule TypeCode="CE25" ModelName="G21T" />
+<ModelMatchRule TypeCode="CE27" ModelName="G21T" />
+<ModelMatchRule TypeCode="G21" ModelName="G21T" />
+<ModelMatchRule TypeCode="G21M" ModelName="G21T" />
+<ModelMatchRule TypeCode="G44" ModelName="G21T" />
+<ModelMatchRule TypeCode="G73" ModelName="G21T" />
+<ModelMatchRule TypeCode="G73T" ModelName="G21T" />
+<ModelMatchRule TypeCode="GDUK" ModelName="G21T" />
+<ModelMatchRule TypeCode="L4" ModelName="G21T" />
+<ModelMatchRule TypeCode="L6" ModelName="G21T" />
+<ModelMatchRule TypeCode="LA8" ModelName="G21T" />
+<ModelMatchRule TypeCode="OR12" ModelName="G21T" />
+<ModelMatchRule TypeCode="P136" ModelName="G21T" />
+<ModelMatchRule TypeCode="S202" ModelName="G21T" />
+<ModelMatchRule TypeCode="S38" ModelName="G21T" />
+<ModelMatchRule TypeCode="S400" ModelName="G21T" />
+<ModelMatchRule TypeCode="TBEE" ModelName="G21T" />
+<ModelMatchRule TypeCode="U16" ModelName="G21T" />
+<!-- Large amphibians, as the Canadair CL-415 -->
+<ModelMatchRule TypeCode="CAT" ModelName="CL2T@VF" />
+<ModelMatchRule TypeCode="CL2P" ModelName="CL2T@VF" />
+<!-- Agricultural aircraft with a large engine and turboprop trainers, as the Pilatus PC-9 -->
+<ModelMatchRule TypeCode="A660" ModelName="PC9" />
+<ModelMatchRule TypeCode="A9" ModelName="PC9" />
+<ModelMatchRule TypeCode="AS2T" ModelName="PC9" />
+<ModelMatchRule TypeCode="AT3P" ModelName="PC9" />
+<ModelMatchRule TypeCode="AT3T" ModelName="PC9" />
+<ModelMatchRule TypeCode="AT5P" ModelName="PC9" />
+<ModelMatchRule TypeCode="AT5T" ModelName="PC9" />
+<ModelMatchRule TypeCode="AT6T" ModelName="PC9" />
+<ModelMatchRule TypeCode="AT8T" ModelName="PC9" />
+<ModelMatchRule TypeCode="C365" ModelName="PC9" />
+<ModelMatchRule TypeCode="CLA" ModelName="PC9" />
+<ModelMatchRule TypeCode="CLB1" ModelName="PC9" />
+<ModelMatchRule TypeCode="CRES" ModelName="PC9" />
+<ModelMatchRule TypeCode="DT45" ModelName="PC9" />
+<ModelMatchRule TypeCode="F26T" ModelName="PC9" />
+<ModelMatchRule TypeCode="FANT" ModelName="PC9" />
+<ModelMatchRule TypeCode="FU24" ModelName="PC9" />
+<ModelMatchRule TypeCode="G12T" ModelName="PC9" />
+<ModelMatchRule TypeCode="GA20" ModelName="PC9" />
+<ModelMatchRule TypeCode="HA31" ModelName="PC9" />
+<ModelMatchRule TypeCode="HT40" ModelName="PC9" />
+<ModelMatchRule TypeCode="IPAN" ModelName="PC9" />
+<ModelMatchRule TypeCode="IR22" ModelName="PC9" />
+<ModelMatchRule TypeCode="IR25" ModelName="PC9" />
+<ModelMatchRule TypeCode="IR27" ModelName="PC9" />
+<ModelMatchRule TypeCode="KT1" ModelName="PC9" />
+<ModelMatchRule TypeCode="L90" ModelName="PC9" />
+<ModelMatchRule TypeCode="M18" ModelName="PC9" />
+<ModelMatchRule TypeCode="M18T" ModelName="PC9" />
+<ModelMatchRule TypeCode="M21" ModelName="PC9" />
+<ModelMatchRule TypeCode="M24" ModelName="PC9" />
+<ModelMatchRule TypeCode="N5A" ModelName="PC9" />
+<ModelMatchRule TypeCode="N5B" ModelName="PC9" />
+<ModelMatchRule TypeCode="ND1T" ModelName="PC9" />
+<ModelMatchRule TypeCode="PC7" ModelName="PC9" />
+<ModelMatchRule TypeCode="PZ06" ModelName="PC9" />
+<ModelMatchRule TypeCode="PZ3T" ModelName="PC9" />
+<ModelMatchRule TypeCode="PZ6T" ModelName="PC9" />
+<ModelMatchRule TypeCode="SS2P" ModelName="PC9" />
+<ModelMatchRule TypeCode="SS2T" ModelName="PC9" />
+<ModelMatchRule TypeCode="SU38" ModelName="PC9" />
+<ModelMatchRule TypeCode="T28" ModelName="PC9" />
+<ModelMatchRule TypeCode="T34T" ModelName="PC9" />
+<ModelMatchRule TypeCode="T5" ModelName="PC9" />
+<ModelMatchRule TypeCode="T7" ModelName="PC9" />
+<ModelMatchRule TypeCode="TB31" ModelName="PC9" />
+<ModelMatchRule TypeCode="TLEG" ModelName="PC9" />
+<ModelMatchRule TypeCode="TPIL" ModelName="PC9" />
+<ModelMatchRule TypeCode="TUCA" ModelName="PC9" />
+<ModelMatchRule TypeCode="TUCR" ModelName="PC9" />
+<ModelMatchRule TypeCode="TUCT" ModelName="PC9" />
+<ModelMatchRule TypeCode="UT65" ModelName="PC9" />
+<ModelMatchRule TypeCode="W201" ModelName="PC9" />
+<ModelMatchRule TypeCode="W62T" ModelName="PC9" />
+<ModelMatchRule TypeCode="YA1" ModelName="PC9" />
+<ModelMatchRule TypeCode="Z37P" ModelName="PC9" />
+<ModelMatchRule TypeCode="Z37T" ModelName="PC9" />
+<!-- Pilatus PC-21 -->
+<ModelMatchRule TypeCode="PC21" ModelName="PC21" />
+<!-- Beechcraft Texan II -->
+<ModelMatchRule TypeCode="E314" ModelName="TEX2RFR//TEX2KIW//TEX2CFC" />
+<ModelMatchRule TypeCode="TEX2" ModelName="TEX2RFR//TEX2KIW//TEX2CFC" />
+<!-- Fast turboprop kit aircraft, as the Epic -->
+<ModelMatchRule TypeCode="CEL5" ModelName="EPIC" />
+<ModelMatchRule TypeCode="ESCA" ModelName="EPIC" />
+<ModelMatchRule TypeCode="EVOT" ModelName="EPIC" />
+<ModelMatchRule TypeCode="G140" ModelName="EPIC" />
+<ModelMatchRule TypeCode="GLTU" ModelName="EPIC" />
+<ModelMatchRule TypeCode="KEST" ModelName="EPIC" />
+<ModelMatchRule TypeCode="LNP4" ModelName="EPIC" />
+<ModelMatchRule TypeCode="LNT4" ModelName="EPIC" />
+<ModelMatchRule TypeCode="R90T" ModelName="EPIC" />
+<!-- Piper turboprops, as the Piper Meridian -->
+<ModelMatchRule TypeCode="M600" ModelName="P46T" />
+<ModelMatchRule TypeCode="M700" ModelName="P46T" />
+<!-- SOCATA TBM 700, as the TBM 850 -->
+<ModelMatchRule TypeCode="TBM7" ModelName="TBM8" />
+<!-- Large turboprop singles, as the Pilatus PC-12 -->
+<ModelMatchRule TypeCode="A270" ModelName="PC12ZZZ//PC12ZZZ10//PC12ZZZ5//PC12ZZZ6//PC12ZZZ7//PC12ZZZ8//PC12ZZZ9" />
+<ModelMatchRule TypeCode="BE22" ModelName="PC12ZZZ//PC12ZZZ10//PC12ZZZ5//PC12ZZZ6//PC12ZZZ7//PC12ZZZ8//PC12ZZZ9" />
+<ModelMatchRule TypeCode="CA12" ModelName="PC12ZZZ//PC12ZZZ10//PC12ZZZ5//PC12ZZZ6//PC12ZZZ7//PC12ZZZ8//PC12ZZZ9" />
+<ModelMatchRule TypeCode="EGRT" ModelName="PC12ZZZ//PC12ZZZ10//PC12ZZZ5//PC12ZZZ6//PC12ZZZ7//PC12ZZZ8//PC12ZZZ9" />
+<ModelMatchRule TypeCode="G160" ModelName="PC12ZZZ//PC12ZZZ10//PC12ZZZ5//PC12ZZZ6//PC12ZZZ7//PC12ZZZ8//PC12ZZZ9" />
+<ModelMatchRule TypeCode="M101" ModelName="PC12ZZZ//PC12ZZZ10//PC12ZZZ5//PC12ZZZ6//PC12ZZZ7//PC12ZZZ8//PC12ZZZ9" />
+<ModelMatchRule TypeCode="P750" ModelName="PC12ZZZ//PC12ZZZ10//PC12ZZZ5//PC12ZZZ6//PC12ZZZ7//PC12ZZZ8//PC12ZZZ9" />
+<!-- High-wing turboprops, as the Kodiak -->
+<ModelMatchRule TypeCode="CA9" ModelName="KODIZZZ" />
+<ModelMatchRule TypeCode="E500" ModelName="KODIZZZ" />
+<ModelMatchRule TypeCode="K100" ModelName="KODIZZZ" />
+<ModelMatchRule TypeCode="K900" ModelName="KODIZZZ" />
+<ModelMatchRule TypeCode="LA6T" ModelName="KODIZZZ" />
+<ModelMatchRule TypeCode="VF60" ModelName="KODIZZZ" />
+<!-- High-wing utility turboprops, as the Cessna Caravan -->
+<ModelMatchRule TypeCode="EX5T" ModelName="C208" />
+<ModelMatchRule TypeCode="GA10" ModelName="C208" />
+<ModelMatchRule TypeCode="STAT" ModelName="C208" />
+<!-- Piston twins of the Baron kind, as the Beech Baron 58 -->
+<ModelMatchRule TypeCode="ANGL" ModelName="BE58" />
+<ModelMatchRule TypeCode="B58T" ModelName="BE58" />
+<ModelMatchRule TypeCode="BE55" ModelName="BE58" />
+<ModelMatchRule TypeCode="BE56" ModelName="BE58" />
+<ModelMatchRule TypeCode="BE95" ModelName="BE58" />
+<ModelMatchRule TypeCode="D1" ModelName="BE58" />
+<ModelMatchRule TypeCode="TNAV" ModelName="BE58" />
+<!-- Light piston twins, as the Piper Seneca -->
+<ModelMatchRule TypeCode="AE45" ModelName="PA34" />
+<ModelMatchRule TypeCode="GA7" ModelName="PA34" />
+<ModelMatchRule TypeCode="GEMI" ModelName="PA34" />
+<ModelMatchRule TypeCode="KZ4" ModelName="PA34" />
+<ModelMatchRule TypeCode="L200" ModelName="PA34" />
+<ModelMatchRule TypeCode="PA23" ModelName="PA34" />
+<ModelMatchRule TypeCode="PA27" ModelName="PA34" />
+<ModelMatchRule TypeCode="PA30" ModelName="PA34" />
+<ModelMatchRule TypeCode="PEGA" ModelName="PA34" />
+<ModelMatchRule TypeCode="ST1" ModelName="PA34" />
+<!-- T-tail trainers, as the Piper Seminole -->
+<ModelMatchRule TypeCode="BE76" ModelName="PA44" />
+<!-- Cabin-class piston twins, as the Cessna 414 -->
+<ModelMatchRule TypeCode="ANSN" ModelName="C414" />
+<ModelMatchRule TypeCode="BASS" ModelName="C414" />
+<ModelMatchRule TypeCode="BE18" ModelName="C414" />
+<ModelMatchRule TypeCode="BE50" ModelName="C414" />
+<ModelMatchRule TypeCode="BE65" ModelName="C414" />
+<ModelMatchRule TypeCode="BE70" ModelName="C414" />
+<ModelMatchRule TypeCode="BE80" ModelName="C414" />
+<ModelMatchRule TypeCode="BE88" ModelName="C414" />
+<ModelMatchRule TypeCode="C303" ModelName="C414" />
+<ModelMatchRule TypeCode="C310" ModelName="C414" />
+<ModelMatchRule TypeCode="C320" ModelName="C414" />
+<ModelMatchRule TypeCode="C335" ModelName="C414" />
+<ModelMatchRule TypeCode="C340" ModelName="C414" />
+<ModelMatchRule TypeCode="C402" ModelName="C414" />
+<ModelMatchRule TypeCode="C404" ModelName="C414" />
+<ModelMatchRule TypeCode="C411" ModelName="C414" />
+<ModelMatchRule TypeCode="C421" ModelName="C414" />
+<ModelMatchRule TypeCode="DH88" ModelName="C414" />
+<ModelMatchRule TypeCode="DOVE" ModelName="C414" />
+<ModelMatchRule TypeCode="EVAN" ModelName="C414" />
+<ModelMatchRule TypeCode="FLAM" ModelName="C414" />
+<ModelMatchRule TypeCode="PA31" ModelName="C414" />
+<ModelMatchRule TypeCode="RC70" ModelName="C414" />
+<ModelMatchRule TypeCode="T50" ModelName="C414" />
+<ModelMatchRule TypeCode="TRWN" ModelName="C414" />
+<!-- Smaller cabin turboprops, as the turbine Duke -->
+<ModelMatchRule TypeCode="BS60" ModelName="B60T" />
+<ModelMatchRule TypeCode="C02T" ModelName="B60T" />
+<ModelMatchRule TypeCode="C04T" ModelName="B60T" />
+<ModelMatchRule TypeCode="C14T" ModelName="B60T" />
+<ModelMatchRule TypeCode="C21T" ModelName="B60T" />
+<ModelMatchRule TypeCode="C425" ModelName="B60T" />
+<ModelMatchRule TypeCode="C441" ModelName="B60T" />
+<ModelMatchRule TypeCode="CNDR" ModelName="B60T" />
+<ModelMatchRule TypeCode="PAT4" ModelName="B60T" />
+<ModelMatchRule TypeCode="PAY1" ModelName="B60T" />
+<ModelMatchRule TypeCode="PAY2" ModelName="B60T" />
+<!-- Large cabin turboprops, as the King Air 350 -->
+<ModelMatchRule TypeCode="B18T" ModelName="B350" />
+<ModelMatchRule TypeCode="BE10" ModelName="B350" />
+<ModelMatchRule TypeCode="BE20" ModelName="B350" />
+<ModelMatchRule TypeCode="BE30" ModelName="B350" />
+<ModelMatchRule TypeCode="BE99" ModelName="B350" />
+<ModelMatchRule TypeCode="BE9L" ModelName="B350" />
+<ModelMatchRule TypeCode="BE9T" ModelName="B350" />
+<ModelMatchRule TypeCode="E110" ModelName="B350" />
+<ModelMatchRule TypeCode="E121" ModelName="B350" />
+<ModelMatchRule TypeCode="F406" ModelName="B350" />
+<ModelMatchRule TypeCode="JS3" ModelName="B350" />
+<ModelMatchRule TypeCode="JS31" ModelName="B350" />
+<ModelMatchRule TypeCode="PAY3" ModelName="B350" />
+<ModelMatchRule TypeCode="PAY4" ModelName="B350" />
+<ModelMatchRule TypeCode="RYSA" ModelName="B350" />
+<ModelMatchRule TypeCode="SW2" ModelName="B350" />
+<ModelMatchRule TypeCode="SW3" ModelName="B350" />
+<ModelMatchRule TypeCode="SW4" ModelName="B350" />
+<ModelMatchRule TypeCode="U21" ModelName="B350" />
+<!-- High-wing Commander twins, as the Mitsubishi MU-2 -->
+<ModelMatchRule TypeCode="AC50" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC52" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC56" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC68" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC6L" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC72" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC80" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC90" ModelName="MU2ZZZ" />
+<ModelMatchRule TypeCode="AC95" ModelName="MU2ZZZ" />
+<!-- Pusher twins, as the Piaggio Avanti -->
+<ModelMatchRule TypeCode="STAR" ModelName="P180ZZZ" />
+<ModelMatchRule TypeCode="VELT" ModelName="P180ZZZ" />
+<ModelMatchRule TypeCode="VLTT" ModelName="P180ZZZ" />
+<!-- Small modern twins, as the Diamond DA42 -->
+<ModelMatchRule TypeCode="AIRL" ModelName="DA42" />
+<ModelMatchRule TypeCode="BOOM" ModelName="DA42" />
+<ModelMatchRule TypeCode="CH62" ModelName="DA42" />
+<ModelMatchRule TypeCode="CULX" ModelName="DA42" />
+<ModelMatchRule TypeCode="EFAN" ModelName="DA42" />
+<ModelMatchRule TypeCode="MC10" ModelName="DA42" />
+<ModelMatchRule TypeCode="TWIR" ModelName="DA42" />
+<!-- High-wing piston twins, as the BN-2 Islander -->
+<ModelMatchRule TypeCode="ACRD" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="AP26" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="AP28" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="AP36" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="BN2P" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="BN2T" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="CAT2" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="CH40" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="CORV" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="EM11" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="F600" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="P06T" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="P212" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="P66P" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="P66T" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="P68" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="P68T" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="TCOU" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="TRIS" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<ModelMatchRule TypeCode="VTOR" ModelName="BN2PPST//BN2PIOS//BN2PHBR" />
+<!-- High-wing utility turboprops, as the Twin Otter -->
+<ModelMatchRule TypeCode="AN28" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="ARVA" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="D228" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="D28D" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="D28T" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="DO28" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="EV55" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="L410" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="M28" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="NOMA" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="PEMB" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="PRCE" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="SC7" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="TPIN" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="Y11" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<ModelMatchRule TypeCode="Y12" ModelName="DHC6ZZZ2//DHC6ZZZ3//DHC6ZZZ4//DHC6ZZZ5//DHC6ZZZ6//DHC6ZZZ7//DHC6ZZZ8//DHC6ZZZ9" />
+<!-- Classic tri-motors, as the Junkers Ju 52 -->
+<ModelMatchRule TypeCode="BU20" ModelName="JU52" />
+<ModelMatchRule TypeCode="DHA3" ModelName="JU52" />
+<ModelMatchRule TypeCode="F7" ModelName="JU52" />
+<ModelMatchRule TypeCode="SM60" ModelName="JU52" />
+<ModelMatchRule TypeCode="TRIM" ModelName="JU52" />
+<ModelMatchRule TypeCode="TRMA" ModelName="JU52" />
+<!-- Classic propeller transports in private hands, as the DC-3 -->
+<ModelMatchRule TypeCode="B23" ModelName="DC3" />
+<ModelMatchRule TypeCode="C46" ModelName="DC3" />
+<ModelMatchRule TypeCode="CVLP" ModelName="DC3" />
+<ModelMatchRule TypeCode="DC2" ModelName="DC3" />
+<ModelMatchRule TypeCode="DC3S" ModelName="DC3" />
+<ModelMatchRule TypeCode="DC3T" ModelName="DC3" />
+<ModelMatchRule TypeCode="HERN" ModelName="DC3" />
+<ModelMatchRule TypeCode="IL14" ModelName="DC3" />
+<ModelMatchRule TypeCode="L10" ModelName="DC3" />
+<ModelMatchRule TypeCode="L12" ModelName="DC3" />
+<ModelMatchRule TypeCode="L14" ModelName="DC3" />
+<ModelMatchRule TypeCode="L18" ModelName="DC3" />
+<ModelMatchRule TypeCode="L37" ModelName="DC3" />
+<ModelMatchRule TypeCode="M404" ModelName="DC3" />
+<!-- Single-engined light jets, as the Cirrus Vision Jet -->
+<ModelMatchRule TypeCode="BD10" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="BD5J" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="EA40" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="JSX" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="LAR1" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="S200" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="S716" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="VANT" ModelName="SF50ZZZ3" />
+<ModelMatchRule TypeCode="VIPJ" ModelName="SF50ZZZ3" />
+<!-- Very light jets, as the Citation Mustang -->
+<ModelMatchRule TypeCode="A700" ModelName="C510" />
+<ModelMatchRule TypeCode="EA50" ModelName="C510" />
+<ModelMatchRule TypeCode="MS76" ModelName="C510" />
+<ModelMatchRule TypeCode="SP33" ModelName="C510" />
+<ModelMatchRule TypeCode="TJET" ModelName="C510" />
+<!-- Small business jets, as the Citation CJ2 -->
+<ModelMatchRule TypeCode="C25M" ModelName="C25A" />
+<ModelMatchRule TypeCode="C525" ModelName="C25A" />
+<ModelMatchRule TypeCode="FJ10" ModelName="C25A" />
+<ModelMatchRule TypeCode="PRM1" ModelName="C25A" />
+<ModelMatchRule TypeCode="SJ30" ModelName="C25A" />
+<!-- Straight-wing Citations and similar jets, as the Citation CJ3 -->
+<ModelMatchRule TypeCode="C500" ModelName="C25BZZZ" />
+<ModelMatchRule TypeCode="C501" ModelName="C25BZZZ" />
+<ModelMatchRule TypeCode="C550" ModelName="C25BZZZ" />
+<ModelMatchRule TypeCode="C551" ModelName="C25BZZZ" />
+<ModelMatchRule TypeCode="C55B" ModelName="C25BZZZ" />
+<ModelMatchRule TypeCode="C560" ModelName="C25BZZZ" />
+<ModelMatchRule TypeCode="GSPN" ModelName="C25BZZZ" />
+<ModelMatchRule TypeCode="S601" ModelName="C25BZZZ" />
+<!-- Citation Excel, as the Citation CJ4 -->
+<ModelMatchRule TypeCode="C56X" ModelName="C25CZZZ" />
+<!-- Citation Sovereign, as the Citation Longitude -->
+<ModelMatchRule TypeCode="C680" ModelName="C700ZZZ" />
+<!-- Swept-wing Citation, as the Citation X -->
+<ModelMatchRule TypeCode="C650" ModelName="C750" />
+<!-- Beechjet family -->
+<ModelMatchRule TypeCode="BE4W" ModelName="BE40ZZZ" />
+<ModelMatchRule TypeCode="MU30" ModelName="BE40ZZZ" />
+<!-- Early Learjets -->
+<ModelMatchRule TypeCode="JCOM" ModelName="LJ25BBA" />
+<ModelMatchRule TypeCode="LJ23" ModelName="LJ25BBA" />
+<ModelMatchRule TypeCode="LJ24" ModelName="LJ25BBA" />
+<ModelMatchRule TypeCode="LJ28" ModelName="LJ25BBA" />
+<!-- Straight-wing jets with tip tanks, as the Learjet 35 -->
+<ModelMatchRule TypeCode="HF20" ModelName="LJ35ZZZ" />
+<ModelMatchRule TypeCode="WW23" ModelName="LJ35ZZZ" />
+<ModelMatchRule TypeCode="WW24" ModelName="LJ35ZZZ" />
+<!-- Learjet 55, as the Learjet 60 -->
+<ModelMatchRule TypeCode="LJ55" ModelName="LJ60" />
+<!-- Mid-size jets, as the Hawker 800 -->
+<ModelMatchRule TypeCode="ASTR" ModelName="H25BZZZ" />
+<ModelMatchRule TypeCode="G150" ModelName="H25BZZZ" />
+<ModelMatchRule TypeCode="H25A" ModelName="H25BZZZ" />
+<ModelMatchRule TypeCode="H25C" ModelName="H25BZZZ" />
+<ModelMatchRule TypeCode="SBR1" ModelName="H25BZZZ" />
+<ModelMatchRule TypeCode="SBR2" ModelName="H25BZZZ" />
+<!-- Super mid-size jets, as the Challenger 300 -->
+<ModelMatchRule TypeCode="GALX" ModelName="CL30" />
+<ModelMatchRule TypeCode="HA4T" ModelName="CL30" />
+<!-- Newer super mid-size jets, as the Challenger 350 -->
+<ModelMatchRule TypeCode="E545" ModelName="CL35" />
+<ModelMatchRule TypeCode="E550" ModelName="CL35" />
+<ModelMatchRule TypeCode="G280" ModelName="CL35" />
+<ModelMatchRule TypeCode="GA3C" ModelName="CL35" />
+<!-- Twin-engined Falcons, as the Falcon 2000 -->
+<ModelMatchRule TypeCode="FA10" ModelName="F2TH" />
+<ModelMatchRule TypeCode="FA20" ModelName="F2TH" />
+<ModelMatchRule TypeCode="FA6X" ModelName="F2TH" />
+<!-- Falcon 900, as the Falcon 50 -->
+<ModelMatchRule TypeCode="F900" ModelName="FA50" />
+<!-- Gulfstream II, as the Gulfstream III -->
+<ModelMatchRule TypeCode="GLF2" ModelName="GLF3ZZZ" />
+<!-- Newer Gulfstreams, as the G650 -->
+<ModelMatchRule TypeCode="GA4C" ModelName="GLF6" />
+<ModelMatchRule TypeCode="GA5C" ModelName="GLF6" />
+<ModelMatchRule TypeCode="GA6C" ModelName="GLF6" />
+<ModelMatchRule TypeCode="GA8C" ModelName="GLF6" />
+<!-- Legacy 600, as the Embraer 145 it is built from (a government aircraft, the only one without an airline) -->
+<ModelMatchRule TypeCode="E35L" ModelName="E145BRS2" />
+<!-- Small piston helicopters and gyroplanes, as the Robinson R22 -->
+<ModelMatchRule TypeCode="A002" ModelName="R22" />
+<ModelMatchRule TypeCode="A205" ModelName="R22" />
+<ModelMatchRule TypeCode="A600" ModelName="R22" />
+<ModelMatchRule TypeCode="AC10" ModelName="R22" />
+<ModelMatchRule TypeCode="ADEL" ModelName="R22" />
+<ModelMatchRule TypeCode="AG1" ModelName="R22" />
+<ModelMatchRule TypeCode="AR1" ModelName="R22" />
+<ModelMatchRule TypeCode="BABY" ModelName="R22" />
+<ModelMatchRule TypeCode="BR54" ModelName="R22" />
+<ModelMatchRule TypeCode="BRB2" ModelName="R22" />
+<ModelMatchRule TypeCode="CDUS" ModelName="R22" />
+<ModelMatchRule TypeCode="CH12" ModelName="R22" />
+<ModelMatchRule TypeCode="CH7" ModelName="R22" />
+<ModelMatchRule TypeCode="CHSY" ModelName="R22" />
+<ModelMatchRule TypeCode="CLD2" ModelName="R22" />
+<ModelMatchRule TypeCode="CLON" ModelName="R22" />
+<ModelMatchRule TypeCode="CMD1" ModelName="R22" />
+<ModelMatchRule TypeCode="CMDE" ModelName="R22" />
+<ModelMatchRule TypeCode="CMDT" ModelName="R22" />
+<ModelMatchRule TypeCode="COMU" ModelName="R22" />
+<ModelMatchRule TypeCode="DEAG" ModelName="R22" />
+<ModelMatchRule TypeCode="DRAG" ModelName="R22" />
+<ModelMatchRule TypeCode="DYH2" ModelName="R22" />
+<ModelMatchRule TypeCode="DYH3" ModelName="R22" />
+<ModelMatchRule TypeCode="EL10" ModelName="R22" />
+<ModelMatchRule TypeCode="ELA7" ModelName="R22" />
+<ModelMatchRule TypeCode="ELTO" ModelName="R22" />
+<ModelMatchRule TypeCode="EXEC" ModelName="R22" />
+<ModelMatchRule TypeCode="GOBU" ModelName="R22" />
+<ModelMatchRule TypeCode="H269" ModelName="R22" />
+<ModelMatchRule TypeCode="HA2" ModelName="R22" />
+<ModelMatchRule TypeCode="HAW3" ModelName="R22" />
+<ModelMatchRule TypeCode="HW4P" ModelName="R22" />
+<ModelMatchRule TypeCode="HW4T" ModelName="R22" />
+<ModelMatchRule TypeCode="IS2" ModelName="R22" />
+<ModelMatchRule TypeCode="J4B2" ModelName="R22" />
+<ModelMatchRule TypeCode="JE2" ModelName="R22" />
+<ModelMatchRule TypeCode="JRO" ModelName="R22" />
+<ModelMatchRule TypeCode="MM14" ModelName="R22" />
+<ModelMatchRule TypeCode="MM16" ModelName="R22" />
+<ModelMatchRule TypeCode="MM19" ModelName="R22" />
+<ModelMatchRule TypeCode="MM21" ModelName="R22" />
+<ModelMatchRule TypeCode="MM22" ModelName="R22" />
+<ModelMatchRule TypeCode="MM24" ModelName="R22" />
+<ModelMatchRule TypeCode="MMAX" ModelName="R22" />
+<ModelMatchRule TypeCode="MT" ModelName="R22" />
+<ModelMatchRule TypeCode="OKHO" ModelName="R22" />
+<ModelMatchRule TypeCode="PAV4" ModelName="R22" />
+<ModelMatchRule TypeCode="PCA2" ModelName="R22" />
+<ModelMatchRule TypeCode="PHIX" ModelName="R22" />
+<ModelMatchRule TypeCode="R4" ModelName="R22" />
+<ModelMatchRule TypeCode="RAF2" ModelName="R22" />
+<ModelMatchRule TypeCode="REV6" ModelName="R22" />
+<ModelMatchRule TypeCode="RPUP" ModelName="R22" />
+<ModelMatchRule TypeCode="S52" ModelName="R22" />
+<ModelMatchRule TypeCode="SCII" ModelName="R22" />
+<ModelMatchRule TypeCode="SCOR" ModelName="R22" />
+<ModelMatchRule TypeCode="SH4" ModelName="R22" />
+<ModelMatchRule TypeCode="SNAD" ModelName="R22" />
+<ModelMatchRule TypeCode="SPGY" ModelName="R22" />
+<ModelMatchRule TypeCode="SPHA" ModelName="R22" />
+<ModelMatchRule TypeCode="SSC" ModelName="R22" />
+<ModelMatchRule TypeCode="TSTR" ModelName="R22" />
+<ModelMatchRule TypeCode="ULTS" ModelName="R22" />
+<ModelMatchRule TypeCode="UM18" ModelName="R22" />
+<ModelMatchRule TypeCode="V500" ModelName="R22" />
+<ModelMatchRule TypeCode="XNON" ModelName="R22" />
+<ModelMatchRule TypeCode="ZA6" ModelName="R22" />
+<!-- Larger piston helicopters, as the Robinson R44 -->
+<ModelMatchRule TypeCode="B305" ModelName="R44" />
+<ModelMatchRule TypeCode="B47G" ModelName="R44" />
+<ModelMatchRule TypeCode="B47J" ModelName="R44" />
+<ModelMatchRule TypeCode="B47T" ModelName="R44" />
+<ModelMatchRule TypeCode="EN28" ModelName="R44" />
+<ModelMatchRule TypeCode="H12T" ModelName="R44" />
+<ModelMatchRule TypeCode="KH4" ModelName="R44" />
+<ModelMatchRule TypeCode="M74" ModelName="R44" />
+<ModelMatchRule TypeCode="MI34" ModelName="R44" />
+<ModelMatchRule TypeCode="R66" ModelName="R44" />
+<ModelMatchRule TypeCode="S51" ModelName="R44" />
+<ModelMatchRule TypeCode="SYCA" ModelName="R44" />
+<ModelMatchRule TypeCode="UH12" ModelName="R44" />
+<!-- Small helicopters with a shrouded tail rotor, as the Cabri G2 -->
+<ModelMatchRule TypeCode="EC20" ModelName="G2CA" />
+<ModelMatchRule TypeCode="ZEFR" ModelName="G2CA" />
+<!-- Light turbine helicopters, as the Bell 206 -->
+<ModelMatchRule TypeCode="B06T" ModelName="B06" />
+<ModelMatchRule TypeCode="B505" ModelName="B06" />
+<ModelMatchRule TypeCode="CH14" ModelName="B06" />
+<ModelMatchRule TypeCode="EGL3" ModelName="B06" />
+<ModelMatchRule TypeCode="EN48" ModelName="B06" />
+<ModelMatchRule TypeCode="ES11" ModelName="B06" />
+<ModelMatchRule TypeCode="EXEJ" ModelName="B06" />
+<ModelMatchRule TypeCode="FH11" ModelName="B06" />
+<ModelMatchRule TypeCode="K209" ModelName="B06" />
+<ModelMatchRule TypeCode="PSW4" ModelName="B06" />
+<!-- Bell 407 -->
+<ModelMatchRule TypeCode="B407" ModelName="B407" />
+<ModelMatchRule TypeCode="B427" ModelName="B407" />
+<ModelMatchRule TypeCode="B429" ModelName="B407" />
+<!-- MD helicopters, as the MD 520N -->
+<ModelMatchRule TypeCode="EXPL" ModelName="MD52ZZZ//MD52ZZZ2" />
+<ModelMatchRule TypeCode="H500" ModelName="MD52ZZZ//MD52ZZZ2" />
+<ModelMatchRule TypeCode="MD60" ModelName="MD52ZZZ//MD52ZZZ2" />
+<ModelMatchRule TypeCode="S330" ModelName="MD52ZZZ//MD52ZZZ2" />
+<ModelMatchRule TypeCode="S434" ModelName="MD52ZZZ//MD52ZZZ2" />
+<!-- Single-engined Aerospatiale helicopters and relatives, as the Ecureuil -->
+<ModelMatchRule TypeCode="AC31" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="ALO2" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="ALO3" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="AS55" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="DJIN" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="EC30" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="GAZL" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="LAMA" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="SCOU" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="SH09" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<ModelMatchRule TypeCode="WASP" ModelName="AS50ZZZ//AS50ZZZ2//AS50ZZZ3" />
+<!-- AgustaWestland AW119, as the A109 -->
+<ModelMatchRule TypeCode="A119" ModelName="A109@SE" />
+<!-- Light twins, as the EC135 -->
+<ModelMatchRule TypeCode="B105" ModelName="EC35ECF" />
+<!-- Light twins with a larger cabin, as the H145 -->
+<ModelMatchRule TypeCode="A2RT" ModelName="H145//UH72" />
+<ModelMatchRule TypeCode="ANST" ModelName="H145//UH72" />
+<ModelMatchRule TypeCode="BK17" ModelName="H145//UH72" />
+<ModelMatchRule TypeCode="K126" ModelName="H145//UH72" />
+<ModelMatchRule TypeCode="K226" ModelName="H145//UH72" />
+<ModelMatchRule TypeCode="KA26" ModelName="H145//UH72" />
+<ModelMatchRule TypeCode="MH20" ModelName="H145//UH72" />
+<ModelMatchRule TypeCode="MI2" ModelName="H145//UH72" />
+<!-- Bell twins, as the Bell 222 -->
+<ModelMatchRule TypeCode="B230" ModelName="B222TXH" />
+<ModelMatchRule TypeCode="B430" ModelName="B222TXH" />
+<!-- Bell 214ST, as the Bell 214 -->
+<ModelMatchRule TypeCode="BSTP" ModelName="B214" />
+<!-- Hueys and older utility helicopters, as the UH-1 -->
+<ModelMatchRule TypeCode="B212" ModelName="UH1" />
+<ModelMatchRule TypeCode="B412" ModelName="UH1" />
+<ModelMatchRule TypeCode="H43B" ModelName="UH1" />
+<ModelMatchRule TypeCode="KMAX" ModelName="UH1" />
+<ModelMatchRule TypeCode="S55P" ModelName="UH1" />
+<ModelMatchRule TypeCode="S55T" ModelName="UH1" />
+<ModelMatchRule TypeCode="S58P" ModelName="UH1" />
+<ModelMatchRule TypeCode="S58T" ModelName="UH1" />
+<ModelMatchRule TypeCode="S62" ModelName="UH1" />
+<ModelMatchRule TypeCode="WESX" ModelName="UH1" />
+<!-- Dauphin family, as the AS365 -->
+<ModelMatchRule TypeCode="EC55" ModelName="AS65@FD//AS65@HG//AS65@NH//AS65@UG" />
+<ModelMatchRule TypeCode="S360" ModelName="AS65@FD//AS65@HG//AS65@NH//AS65@UG" />
+<ModelMatchRule TypeCode="S65C" ModelName="AS65@FD//AS65@HG//AS65@NH//AS65@UG" />
+<!-- Medium twins, as the Airbus H160 -->
+<ModelMatchRule TypeCode="A139" ModelName="H160AIB" />
+<ModelMatchRule TypeCode="A169" ModelName="H160AIB" />
+<ModelMatchRule TypeCode="KA62" ModelName="H160AIB" />
+<ModelMatchRule TypeCode="S76" ModelName="H160AIB" />
+<!-- Larger medium twins, as the Airbus H175 -->
+<ModelMatchRule TypeCode="A149" ModelName="EC75" />
+<ModelMatchRule TypeCode="A189" ModelName="EC75" />
+<ModelMatchRule TypeCode="B525" ModelName="EC75" />
+<ModelMatchRule TypeCode="W3" ModelName="EC75" />
+<!-- Heavy civil helicopters, as the Airbus H225 -->
+<ModelMatchRule TypeCode="AC33" ModelName="EC25" />
+<ModelMatchRule TypeCode="AS3B" ModelName="EC25" />
+<ModelMatchRule TypeCode="EH10" ModelName="EC25" />
+<ModelMatchRule TypeCode="PUMA" ModelName="EC25" />
+<ModelMatchRule TypeCode="S61" ModelName="EC25" />
+<ModelMatchRule TypeCode="S61R" ModelName="EC25" />
+<ModelMatchRule TypeCode="S92" ModelName="EC25" />
+<!-- Heavy Mil helicopters, as the Mi-8 -->
+<ModelMatchRule TypeCode="KA27" ModelName="MI8 @SD//MI8 @YA//MI8 @YA2" />
+<ModelMatchRule TypeCode="MI38" ModelName="MI8 @SD//MI8 @YA//MI8 @YA2" />
+<ModelMatchRule TypeCode="MI4" ModelName="MI8 @SD//MI8 @YA//MI8 @YA2" />
+<!-- JetStar 2, as the first JetStar -->
+<ModelMatchRule TypeCode="L29B" ModelName="L29A" />
+<!-- Gulfstream I, as the Embraer Brasilia -->
+<ModelMatchRule TypeCode="G159" ModelName="E120ZZZ" />
+</ModelMatchRuleSet>

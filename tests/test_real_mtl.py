@@ -56,6 +56,14 @@ class RealMtlTest(unittest.TestCase):
             self.assertTrue(type_code and models)
         self.assertEqual(len({(p, t) for p, t, _ in rules}), len(rules))
 
+    def test_general_aviation_preset_only_fills_gaps(self):
+        # the preset must not replace a model the MTL has for that very type, and must only use installed models
+        preset = next(p for p in vmr_gui.list_presets() if p["id"] == "general_aviation")
+        covered = {t for p, t, _ in gui_rules(self.library, False) if not p}
+        self.assertEqual([r["type"] for r in preset["rules"] if r["type"] in covered], [])
+        missing = {m for r in preset["rules"] for m in r["models"] if m not in self.library.liveries}
+        self.assertEqual(missing, set())
+
     def test_types_with_a_house_livery_have_a_fallback(self):
         # Vojta's case: the MTL has no KLM A350-900 and no plain A359, but it has "Airbus Industries (AIB)"
         rules = {(p, t): m for p, t, m in gui_rules(self.library, False)}
