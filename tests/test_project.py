@@ -68,6 +68,30 @@ class PresetFilesTest(unittest.TestCase):
         self.assertEqual(seen[("", "GL7T")], "business_jets.vmr")
         self.assertEqual(seen[("", "GL5T")], "business_jets.vmr")
         self.assertEqual(seen[("", "C68A")], "business_jets.vmr")  # Citation Latitude as the white Longitude  # the MTL has no Global 7500: type-only rule to the GLEX
+        self.assertEqual(seen[("", "C182")], "general_aviation.vmr")
+
+    def test_general_aviation_preset(self):
+        # for general aviation the type decides, not the livery, so every rule is a type-only rule
+        rules = vmr_gui.parse_vmr((ROOT / "presets" / "general_aviation.vmr").read_text(encoding="utf-8"))
+        self.assertEqual({r["callsign"] for r in rules}, {""})
+        models = {r["type"]: r["models"] for r in rules}
+        # one common type of each kind, so that a mix-up of the groups is noticed
+        for type_code, model in {
+            "C150": "C152", "C182": "C172", "C206": "C207ZZZ", "PA18": "AB11", "C177": "BRAV", "DA40": "SR22ZZZ", "SR20": "SR22ZZZ",
+            "PA32": "P28A", "M20P": "PA24", "BE33": "BE36", "DV20": "SR22ZZZ", "RV7": "CP10", "ST75": "SV4ZZZ",
+            "C310": "C414", "PA31": "C414", "BE76": "PA44", "BE20": "B350", "BE9L": "B350", "L410": "DHC6ZZZ2",
+            "C25M": "C25A", "C56X": "C25CZZZ", "F900": "FA50", "LGEZ": "LONGEZ", "DIMO": "GLID", "LA4": "A5",
+            "R66": "R44", "B407": "B407", "H500": "MD52ZZZ", "A139": "H160AIB", "MT": "R22",
+        }.items():
+            self.assertEqual(models[type_code][0], model, type_code)
+        # the MTL model CC19 is the NXCub with a nose wheel, so tail-wheel bush aircraft use the Aero Boero
+        self.assertEqual(models["C180"][0], "AB11")
+        # rare types without a photo or a known design are left out instead of guessed
+        for type_code in ("KEHA", "AA37", "MOCU"):
+            self.assertNotIn(type_code, models)
+        # airliners, combat aircraft and drones are not general aviation
+        for type_code in ("B738", "A339", "E195", "SF34", "A37", "F16", "B25", "Q9", "BTB2"):
+            self.assertNotIn(type_code, models)
 
 
 class LicenseFilesTest(unittest.TestCase):
